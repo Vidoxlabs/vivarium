@@ -73,3 +73,26 @@ jobs:
       - name: Run the system's own tests at the pin
         working-directory: systems/${{ matrix.system }}
         run: npm test
+
+  smoke:
+    name: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the umbrella with every system
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+
+      - name: One command setup
+        run: npm run setup
+
+      - name: Run bloom's secret-free end-to-end smoke at the pin
+        working-directory: systems/bloom
+        run: npm run smoke

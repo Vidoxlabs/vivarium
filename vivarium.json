@@ -7,8 +7,8 @@
       "path": "systems/seed",
       "url": "https://github.com/Vidoxlabs/seed",
       "branch": "main",
-      "commit": "0d158cd7e1fb5098162c98d303ddde8172001062",
-      "version": "0.10.0",
+      "commit": "ecabdb9c6aa8e0692e37aba5ae05de83e11f89af",
+      "version": "0.12.0",
       "license": "MIT",
       "layer": "floor",
       "role": "Harness floor: run records, tool identity, provider adapters, the shared contracts",
@@ -104,7 +104,7 @@
       "path": "systems/bloom",
       "url": "https://github.com/Vidoxlabs/bloom",
       "branch": "main",
-      "commit": "4e61cca4ec1d158cd592afcd56a3280489aceedf",
+      "commit": "1c7a038da31f4e5814fa3368096440cac484aec0",
       "version": "0.12.0",
       "license": "MIT",
       "layer": "composer",
@@ -123,7 +123,7 @@
         },
         {
           "name": "seed",
-          "pin": "0d158cd7e1fb5098162c98d303ddde8172001062"
+          "pin": "ecabdb9c6aa8e0692e37aba5ae05de83e11f89af"
         }
       ],
       "agentsFile": "systems/bloom/AGENTS.md"

@@ -193,6 +193,36 @@ function checkHealth(root, config, findings) {
 }
 
 /**
+ * 6.1b: the canonical setup script and the copy the pinned bloom renders are byte-identical.
+ * One script, two repositories: the umbrella holds the canonical text, bloom ships the copy
+ * its terminal renders, and any drift between them is a finding here, at the pin.
+ * @param {string} root
+ * @param {Finding[]} findings
+ */
+export function checkSetupScriptCopy(root, findings) {
+  const canonical = path.join(root, 'templates', 'agent-setup', 'setup-script.json');
+  const shipped = path.join(root, 'systems', 'bloom', 'src', 'setup', 'setup-script.json');
+  if (!fs.existsSync(canonical)) {
+    add(findings, 'templates/agent-setup/setup-script.json', 'drift', 'the canonical setup script is missing');
+    return;
+  }
+  if (!fs.existsSync(shipped)) {
+    const health = fs.existsSync(path.join(root, 'systems', 'bloom', 'package.json'));
+    if (health) {
+      add(findings, 'systems/bloom/src/setup/setup-script.json', 'drift',
+        'the pinned bloom ships no setup script; move the pin to a bloom that renders one');
+    }
+    return;
+  }
+  const canonicalBytes = fs.readFileSync(canonical);
+  const shippedBytes = fs.readFileSync(shipped);
+  if (!canonicalBytes.equals(shippedBytes)) {
+    add(findings, 'templates/agent-setup/setup-script.json', 'drift',
+      'the canonical setup script differs from the copy the pinned bloom renders; reconcile the two in one change');
+  }
+}
+
+/**
  * Run every check. Offline: nothing here touches the network.
  * @param {{ root: string, commits?: string }} input
  * @returns {{ findings: Finding[], notes: string[] }}
@@ -208,6 +238,7 @@ export function runChecks({ root, commits }) {
   const manifest = buildManifest({ root, config, pins });
 
   checkDrift(root, config, manifest, findings);
+  checkSetupScriptCopy(root, findings);
   checkHealth(root, config, findings);
 
   const documents = markdownFiles(root).map((file) => ({ file, text: readText(root, file) }));
