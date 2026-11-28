@@ -64,6 +64,48 @@ export function systemTestVerdict({ root, system, runner = spawnSync, platform =
 }
 
 /**
+ * The bloom state a person cares about, read through bloom's own command so the answer is
+ * the same one the terminal gives. Only the verdicts are reported: setup complete, a
+ * route that can answer, and the chosen level. No endpoint, key, path, or persona text
+ * ever reaches the umbrella's output.
+ *
+ * @param {{ root: string, systemPath: string, runner?: typeof spawnSync }} input
+ * @returns {{ installed: boolean, setupComplete: boolean | 'unknown', runnableRoute: boolean | 'unknown',
+ *   level: number | 'none' | 'unknown', detail: string }}
+ */
+export function bloomSetupState({ root, systemPath, runner = spawnSync }) {
+  const installed = initialized(root, systemPath) && dependenciesInstalled(root, systemPath);
+  if (!installed) {
+    return { installed: false, setupComplete: 'unknown', runnableRoute: 'unknown', level: 'unknown',
+      detail: 'run npm run setup to install bloom' };
+  }
+  const script = path.join(root, ...systemPath.split('/'), 'bin', 'bloom.mjs');
+  if (!fs.existsSync(script)) {
+    return { installed, setupComplete: 'not available at this pin', runnableRoute: 'not available at this pin',
+      level: 'not available at this pin', detail: 'the pinned bloom ships no setup command' };
+  }
+  const result = runner(process.execPath, [script, 'setup', '--status', '--json'], { encoding: 'utf8' });
+  let state = null;
+  try {
+    state = JSON.parse((result.stdout ?? '').trim().split('\n').at(-1));
+  } catch {
+    state = null;
+  }
+  if (!state || typeof state !== 'object') {
+    return { installed, setupComplete: 'unknown', runnableRoute: 'unknown', level: 'unknown',
+      detail: 'bloom setup --status did not answer' };
+  }
+  const route = Array.isArray(state.routes) && state.routes.some((entry) => entry.runnable);
+  return {
+    installed,
+    setupComplete: Boolean(state.complete),
+    runnableRoute: Boolean(route),
+    level: state.policy && Number.isInteger(state.policy.level) ? state.policy.level : 'none',
+    detail: state.complete ? 'bloom setup is complete' : (state.reasons?.[0]?.code ?? 'setup incomplete')
+  };
+}
+
+/**
  * The pinned-tree report: per system, its pin, its version, and whether its own tests pass
  * at that pin. For bloom it adds the install state and, once the pinned bloom grows a setup
  * command, the setup state. Nothing here prints an endpoint, a key, or a path outside the
@@ -95,12 +137,7 @@ export function runDoctor({ root, runner = spawnSync, log = () => {} }) {
   }
   const bloomSystem = config.systems.find((system) => system.name === COMPOSER);
   const bloom = bloomSystem
-    ? {
-        installed: initialized(root, bloomSystem.path)
-          ? dependenciesInstalled(root, bloomSystem.path)
-          : false,
-        setup: 'not available at this pin'
-      }
+    ? bloomSetupState({ root, systemPath: bloomSystem.path, runner })
     : null;
   const report = {
     node: { version: process.versions.node, satisfies: nodeSatisfies(process.versions.node) },
@@ -128,7 +165,10 @@ export function renderDoctor(report) {
         (system.detail ? `  (${system.detail})` : '')
     );
     if (report.bloom && system.name === COMPOSER) {
-      lines.push(`    installed: ${report.bloom.installed ? 'yes' : 'no'}  setup: ${report.bloom.setup}`);
+      const yesNo = (value) => value === true ? 'yes' : value === false ? 'no' : String(value);
+      lines.push(`    installed: ${yesNo(report.bloom.installed)}  setup complete: ${yesNo(report.bloom.setupComplete)}` +
+        `  runnable route: ${yesNo(report.bloom.runnableRoute)}  level: ${report.bloom.level}` +
+        (report.bloom.detail ? `  (${report.bloom.detail})` : ''));
     }
   }
   const count = (value) => report.systems.filter((system) => system.tests === value).length;

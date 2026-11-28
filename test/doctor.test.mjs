@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { makeTree } from './helpers.mjs';
-import { runDoctor, renderDoctor, systemTestVerdict } from '../scripts/lib/doctor.mjs';
+import { bloomSetupState, runDoctor, renderDoctor, systemTestVerdict } from '../scripts/lib/doctor.mjs';
 
 // The fixture's submodule URLs are local paths, and git only clones those with the local
 // transport allowed. Real clones use https URLs and never see this.
@@ -120,11 +120,69 @@ test('the doctor reports every pin, version, and test verdict, and bloom install
   assert.equal(byName.capillary.tests, 'fail');
   assert.equal(byName.drosera.tests, 'skipped');
   assert.equal(byName.bloom.tests, 'skipped');
-  assert.deepEqual(report.bloom, { installed: false, setup: 'not available at this pin' });
+  assert.equal(report.bloom.installed, false);
+  assert.equal(report.bloom.setupComplete, 'unknown');
+  assert.equal(report.bloom.level, 'unknown');
 
   fs.mkdirSync(path.join(root, 'systems', 'bloom', 'node_modules'));
   const installed = runDoctor({ root, runner, log: () => {} });
   assert.equal(installed.bloom.installed, true);
+  // A pinned bloom without a setup command says so, plainly and without inventing an answer.
+  assert.equal(installed.bloom.setupComplete, 'not available at this pin');
+});
+
+test('the bloom setup state comes from bloom own command, and carries no persona text', () => {
+  // A tree where bloom is installed and ships its setup command; the runner stands in
+  // for the command itself, so no real bloom is invoked.
+  const root = makeTree({
+    'systems/bloom/package.json': JSON.stringify({ name: 'bloom', version: '0.12.0' }),
+    'systems/bloom/bin/bloom.mjs': '',
+  });
+  fs.mkdirSync(path.join(root, 'systems', 'bloom', 'node_modules'));
+  const runner = (command, args, options) => {
+    assert.equal(args.at(-2), '--status');
+    return {
+      status: 0,
+      stdout: JSON.stringify({
+        complete: true,
+        reasons: [],
+        policy: { level: 2, id: 'policy-one' },
+        definition: { displayName: 'A very personal name', character: 'private words' },
+        routes: [{ kind: 'local-model', label: 'On this machine', runnable: true }]
+      }) + '\n',
+      stderr: ''
+    };
+  };
+  const state = bloomSetupState({ root, systemPath: 'systems/bloom', runner });
+  assert.deepEqual(
+    { installed: state.installed, setupComplete: state.setupComplete, runnableRoute: state.runnableRoute, level: state.level },
+    { installed: true, setupComplete: true, runnableRoute: true, level: 2 }
+  );
+  const text = JSON.stringify(state);
+  assert.ok(!text.includes('personal name') && !text.includes('private words'), 'no persona text crosses the seam');
+});
+
+test('an unrunnable bloom answers with its level and its reason only', () => {
+  const root = makeTree({
+    'systems/bloom/package.json': JSON.stringify({ name: 'bloom', version: '0.12.0' }),
+    'systems/bloom/bin/bloom.mjs': '',
+  });
+  fs.mkdirSync(path.join(root, 'systems', 'bloom', 'node_modules'));
+  const runner = () => ({
+    status: 1,
+    stdout: JSON.stringify({
+      complete: false,
+      reasons: [{ code: 'no-runnable-route', detail: 'no provider is configured in the private config file' }],
+      policy: null,
+      routes: []
+    }) + '\n',
+    stderr: ''
+  });
+  const state = bloomSetupState({ root, systemPath: 'systems/bloom', runner });
+  assert.equal(state.setupComplete, false);
+  assert.equal(state.runnableRoute, false);
+  assert.equal(state.level, 'none');
+  assert.equal(state.detail, 'no-runnable-route');
 });
 
 test('the rendered report reads as lines and prints no local path', () => {
@@ -137,7 +195,7 @@ test('the rendered report reads as lines and prints no local path', () => {
   assert.match(text, /tests: fail/);
   assert.match(text, /tests: skipped/);
   assert.match(text, /installed: no/);
-  assert.match(text, /setup: not available at this pin/);
+  assert.match(text, /setup complete: unknown/);
   assert.match(text, /4 systems: 1 pass, 1 fail, 2 skipped/);
   assert.ok(!text.includes(root), 'the report never prints a local path');
   assert.ok(!text.includes(process.env.HOME ?? '/nope'), 'the report never prints a home path');
@@ -149,7 +207,7 @@ test('the doctor JSON shape is stable for tools that read it', () => {
   const parsed = JSON.parse(JSON.stringify(report));
   assert.equal(parsed.schema ?? 1, 1);
   assert.deepEqual(Object.keys(parsed.systems[0]), ['name', 'pin', 'version', 'tests', 'detail']);
-  assert.deepEqual(Object.keys(parsed.bloom), ['installed', 'setup']);
+  assert.deepEqual(Object.keys(parsed.bloom), ['installed', 'setupComplete', 'runnableRoute', 'level', 'detail']);
   assert.equal(typeof parsed.node.version, 'string');
   assert.equal(typeof parsed.node.satisfies, 'boolean');
 });
