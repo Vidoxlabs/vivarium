@@ -3,6 +3,14 @@
 Newest first. One entry per slice: what landed, the pull request, and the pins at that time.
 Times are ET.
 
+## 28 November 2026
+
+**ADR-0005 status correction** — PR #15. ADR-0005 (web-app context routes) moves from Accepted
+back to Proposed on the owner's ruling of 27 November 2026, quoted in the record: it was
+labelled Accepted and attributed to the owner without an owner decision on record. The ruling
+corrects the attribution only; it neither accepts nor rejects the record's content, which is
+unchanged. Pins unchanged.
+
 ## 25 November 2026
 
 **Brief vocabulary in the agent setup** — PR #10. The schema's `autonomy.overrides` now uses the
