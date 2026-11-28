@@ -7,8 +7,8 @@
       "path": "systems/seed",
       "url": "https://github.com/Vidoxlabs/seed",
       "branch": "main",
-      "commit": "cfe08d6a6ef858b07adf855904215ce604be8932",
-      "version": "0.10.0",
+      "commit": "ecabdb9c6aa8e0692e37aba5ae05de83e11f89af",
+      "version": "0.12.0",
       "license": "MIT",
       "layer": "floor",
       "role": "Harness floor: run records, tool identity, provider adapters, the shared contracts",
@@ -104,7 +104,7 @@
       "path": "systems/bloom",
       "url": "https://github.com/Vidoxlabs/bloom",
       "branch": "main",
-      "commit": "064e18b2d868648c48bde32c65f7d07c59968ccd",
+      "commit": "75dfb85c55fe557340784ed7d2a0fe22ca1153c9",
       "version": "0.12.0",
       "license": "MIT",
       "layer": "composer",
@@ -119,11 +119,11 @@
       "importsToday": [
         {
           "name": "drosera",
-          "pin": "7a396c0fa6aeee9eb20f9df0f88bd8992560407b"
+          "pin": "34c5c29c15f1d1f8baa6de6d5016f4809d68f098"
         },
         {
           "name": "seed",
-          "pin": "0d158cd7e1fb5098162c98d303ddde8172001062"
+          "pin": "ecabdb9c6aa8e0692e37aba5ae05de83e11f89af"
         }
       ],
       "agentsFile": "systems/bloom/AGENTS.md"
