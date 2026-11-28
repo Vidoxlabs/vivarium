@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { makeTree } from './helpers.mjs';
-import { MINIMUM_NODE, nodeSatisfies, parseNodeVersion, runSetup, systemDependencies } from '../scripts/lib/setup.mjs';
+import { MINIMUM_NODE, nodeSatisfies, parseNodeVersion, runNpm, runSetup, systemDependencies } from '../scripts/lib/setup.mjs';
 
 // The fixture's submodule URLs are local paths, and git only clones those with the local
 // transport allowed. Real clones use https URLs and never see this. Env-based config
@@ -94,6 +94,19 @@ test('a system declares its dependencies, or none', () => {
   assert.deepEqual(systemDependencies(root, 'with'), ['a']);
   assert.deepEqual(systemDependencies(root, 'without'), []);
   assert.deepEqual(systemDependencies(root, 'missing'), []);
+});
+
+test('npm runs through the shell only where npm is a command shim', () => {
+  const calls = [];
+  const runner = (command, args, options) => {
+    calls.push({ command, args: [...args], options: { ...options } });
+    return { status: 0, stdout: '', stderr: '' };
+  };
+  runNpm({ runner, args: ['test'], cwd: 'systems-here', platform: 'win32' });
+  runNpm({ runner, args: ['test'], cwd: 'systems-here', platform: 'darwin' });
+  assert.equal(calls[0].command, 'npm');
+  assert.deepEqual(calls[0].options, { cwd: 'systems-here', shell: true });
+  assert.deepEqual(calls[1].options, { cwd: 'systems-here' });
 });
 
 test('setup brings every system to its pin, installs only what has dependencies, and prints the next step', () => {

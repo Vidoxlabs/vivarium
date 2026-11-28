@@ -61,6 +61,21 @@ export function dependenciesInstalled(root, systemPath) {
 }
 
 /**
+ * Run npm in a system directory. npm is a command shim on Windows, and spawning a shim
+ * there needs the shell; everywhere else the direct spawn is the honest one.
+ * @param {{
+ *   runner?: (command: string, args: string[], options: { cwd: string, shell?: boolean }) => { status: number | null, stdout: string, stderr: string },
+ *   args: string[],
+ *   cwd: string,
+ *   platform?: string
+ * }} input
+ */
+export function runNpm({ runner = spawnSync, args, cwd, platform = process.platform }) {
+  const options = platform === 'win32' ? { cwd, shell: true } : { cwd };
+  return runner('npm', args, options);
+}
+
+/**
  * The one command a person runs after cloning. Checks Node, brings every submodule to its
  * recorded commit, installs the dependencies of the systems that have any, and prints the
  * next step. It needs no key, and running it again changes nothing: the submodule update
@@ -68,7 +83,7 @@ export function dependenciesInstalled(root, systemPath) {
  *
  * @param {{
  *   root: string,
- *   runner?: (command: string, args: string[], options: { cwd: string, encoding?: string }) => { status: number | null, stdout: string, stderr: string },
+ *   runner?: (command: string, args: string[], options: { cwd: string, shell?: boolean }) => { status: number | null, stdout: string, stderr: string },
  *   log?: (line: string) => void
  * }} input
  * @returns {{ ok: boolean, reason?: string, installed: string[], next: string }}
@@ -97,7 +112,7 @@ export function runSetup({ root, runner = spawnSync, log = () => {} }) {
   const installed = [];
   for (const system of config.systems) {
     if (systemDependencies(root, system.path).length === 0) continue;
-    const result = runner('npm', ['install', '--package-lock=false'], { cwd: path.join(root, ...system.path.split('/')) });
+    const result = runNpm({ runner, args: ['install', '--package-lock=false'], cwd: path.join(root, ...system.path.split('/')) });
     if (result.status !== 0) {
       return {
         ok: false,

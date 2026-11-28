@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 import { submoduleStatus } from './git.mjs';
 import { readConfig } from './config.mjs';
-import { dependenciesInstalled, nodeSatisfies, systemDependencies } from './setup.mjs';
+import { dependenciesInstalled, nodeSatisfies, runNpm, systemDependencies } from './setup.mjs';
 
 /** The one system whose extra state the doctor reports: the composer, bloom. */
 const COMPOSER = 'bloom';
@@ -41,11 +41,12 @@ function initialized(root, systemPath) {
  * @param {{
  *   root: string,
  *   system: { name: string, path: string },
- *   runner?: (command: string, args: string[], options: { cwd: string, encoding?: string }) => { status: number | null, stdout: string, stderr: string }
+ *   runner?: (command: string, args: string[], options: { cwd: string, shell?: boolean }) => { status: number | null, stdout: string, stderr: string },
+ *   platform?: string
  * }} input
  * @returns {{ tests: 'pass' | 'fail' | 'skipped', detail: string }}
  */
-export function systemTestVerdict({ root, system, runner = spawnSync }) {
+export function systemTestVerdict({ root, system, runner = spawnSync, platform = process.platform }) {
   if (!initialized(root, system.path)) {
     return { tests: 'skipped', detail: 'not initialized; run npm run setup' };
   }
@@ -56,7 +57,7 @@ export function systemTestVerdict({ root, system, runner = spawnSync }) {
   if (!script || typeof script.test !== 'string') {
     return { tests: 'skipped', detail: 'no test script' };
   }
-  const result = runner('npm', ['test'], { cwd: path.join(root, ...system.path.split('/')) });
+  const result = runNpm({ runner, args: ['test'], cwd: path.join(root, ...system.path.split('/')), platform });
   return result.status === 0
     ? { tests: 'pass', detail: '' }
     : { tests: 'fail', detail: `npm test exited with ${result.status}` };
