@@ -5,6 +5,20 @@ Times are ET.
 
 ## 28 November 2026
 
+**The operable harness: pins, drift rule, smoke, and the reconciled templates** — PR #17.
+The seed pin moves to the agent-definition and autonomy-policy contracts; the bloom pin
+moves to the terminal first-run setup, the OS credential store for model keys, the session
+gate on completed setup and the chosen level, and the secret-free end-to-end smoke. The
+agent-setup templates follow seed's `agent.template` contract: autonomy is the
+`chosen-in-setup` placeholder in a template and a policy reference in a definition, free
+text is display-only instructions, and every tool id passes seed's grammar. `npm run check`
+gains a drift rule holding the canonical setup script and the pinned bloom's copy
+byte-identical, CI gains a smoke job that runs one-command setup and bloom's smoke at the
+pin, the doctor reports bloom's setup state through bloom's own command, and
+`docs/operability.md`, the README "Run it" section, and the product and roadmap pages
+carry the labels the code now earns. Supersedes the scheduled bump of those two systems.
+Pins at landing: seed `ecabdb9`, bloom `1c7a038`.
+
 **One-command setup and the pinned-tree doctor** — PR #16. `npm run setup` checks Node 22.13
 or newer, brings every system to its recorded commit, installs the dependencies of the
 systems that have any, and prints the next step; running it again changes nothing and it

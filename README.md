@@ -102,21 +102,37 @@ npm run setup
 npm run doctor
 ```
 
-`npm run doctor` reports, per system, its pin, its version, and whether its own tests pass
-at that pin, and for bloom whether its dependencies are installed. It never prints an
-endpoint, a key, or a path outside the repository's own layout. **Implemented.**
+`npm run doctor` reports, per system, its pin, its version, and whether its own tests
+pass at that pin, and for bloom it adds the install state, whether setup is complete,
+whether a route can answer, and the chosen autonomy level, read through bloom's own
+command. It never prints an endpoint, a key, or a path outside the repository's own
+layout. **Implemented.**
 
-The steps after that are the first-run setup screens — choosing a model route, a workflow
-style, and an autonomy level, with nothing preselected — and a first agent session on the
-person's own machine. Those are `specified` today
-([first-run setup](docs/product/first-run-setup.md), [the operability table](docs/operability.md)):
-the pinned bloom runs a scripted demo that needs no key, and its terminal has no setup
-command yet, which the doctor says plainly.
+Then the first-run setup and a session, on this machine, with your own model route
+(**implemented** in the pinned bloom):
 
 ```bash
 cd systems/bloom
+npx bloom setup          # or: npm link, then bloom setup
+bloom chat --workspace <a throwaway folder>
+```
+
+`bloom setup` walks the eight steps ([specified here](docs/product/first-run-setup.md),
+[the script as data](templates/agent-setup/setup-script.json)): model routes, workflow
+style, the autonomy level (nothing is preselected; you pick 1 to 5), how questions reach
+you, context routes, and your first agent. An own-key route can store the key through
+your computer's credential store, and the value never passes through bloom. Sessions
+refuse to start until setup completes and a route is ready; the scripted `--demo` runtime
+needs none of it:
+
+```bash
 npm run demo
 ```
+
+CI proves the same path with no secrets: the umbrella runs a smoke job at the pin, and
+bloom's own `npm run smoke` walks setup from a fixture, one headless session against a
+fake provider started inside the test, one read, one write and one command through the
+autonomy gate, and the session export.
 
 ## How changes flow
 

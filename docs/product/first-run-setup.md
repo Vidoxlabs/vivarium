@@ -1,7 +1,10 @@
 # First-run setup
 
-Status: `specified`. The eight screens below are the contract bloom builds against; seed's
-records for them are `planned` and do not exist yet. Nothing on this page is implemented.
+Status: `implemented` in the pinned bloom's terminal (`bloom setup`, with `--answers`,
+`--template`, and `--status`), against the eight screens below; seed's agent-definition and
+autonomy-policy contracts hold the records, and the umbrella's check holds the two copies of
+the setup script byte-identical. The subscription route is recorded and typed as not
+runnable yet, by decision, until the vendor sign-in programs the product names exist.
 
 ## Purpose
 
@@ -128,16 +131,16 @@ Every question the agent asks the person during work follows one shape:
 
 ## What is stored, and where
 
-| Record (proposed) | Holds | Owner | Status |
+| Record | Holds | Owner | Status |
 | --- | --- | --- | --- |
-| `setup.answers` | which screen was answered, when, and the script version | seed | planned |
-| `agent.definition` | id, display name, character, job, workflow style, model routes, context routes, tool grants, memory scope, standing rules, packs | seed | planned |
-| `autonomy.policy` | the level and per-kind overrides, read on every action | seed | planned |
+| `setup.answers` | which screen was answered, when, and the setup script's version and digest | bloom | implemented |
+| `agent.definition` | id, display name, character, job, workflow style, autonomy policy reference, model routes, tool scope, instructions, owner confirmation | seed | implemented |
+| `autonomy.policy` | the level, the per-class overrides, standing rules, and the spend budget, read on every gated action | seed | implemented |
 
-seed's current contracts (`docs/contracts/run-model.md`, `provider.md`, `tool-id.md`,
-`edge-gate.md`) do not define these records yet. Until they do, the shapes here are
-`specified` and the validator in
-[`scripts/lib/agent-setup.mjs`](../../scripts/lib/agent-setup.mjs) is the only check.
+The three records live in the person's data directory, never in a repository, and seed's
+validators refuse a key, a token, or an endpoint in any of them. The question record,
+the context-route records, and the memory records belong to their owners and stay
+`planned` there.
 
 ## What setup must never do
 

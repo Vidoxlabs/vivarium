@@ -164,12 +164,11 @@ turns ([src](../../systems/aestivation/src/intent.mjs)) and corrections
 Goal: the person sees what an agent will do, answers exactly what it asked, and
 can change any answer at the setting it came from.
 
-**Today**: the terminal commands and the coding loop are the working surface —
-bloom's ledger keeps the capability `specified` with its three slices
-`landed` ([capability index](../../systems/bloom/docs/capabilities/index.json)),
-and the README describes them as implemented; reconciling that label is bloom's
-own task. The setup script the screens will render is
-[specified](../../templates/agent-setup/setup-script.json).
+**Today** (`implemented` at the pinned commit): bloom renders the eight-step first-run
+setup in the terminal with nothing preselected ([capability index](../../systems/bloom/docs/capabilities/index.json)),
+stores model keys through the OS credential store, gates every session on completed
+setup and the chosen autonomy level, and runs a secret-free end-to-end smoke in CI. The
+questions inbox UI and pairing remain the open slices here.
 
 **Advanced slices.**
 

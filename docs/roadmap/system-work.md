@@ -11,9 +11,9 @@ because the other slices read them.
 
 | Slice | What it adds | Comes from | Status |
 | --- | --- | --- | --- |
-| S1 | `agent.definition` record: id, display name, character, job, workflow style, model routes, context routes, tool grants, memory scope, standing rules, packs | [agent schema](../../templates/agent-setup/agent.schema.json), [first-run setup](../product/first-run-setup.md) | planned |
+| S1 | `agent.definition` record: id, display name, character, job, workflow style, model routes, tool scope, instructions, owner confirmation | [agent schema](../../templates/agent-setup/agent.schema.json), [first-run setup](../product/first-run-setup.md) | implemented in seed (agent-definition contract) |
 | S2 | `setup.answers` record: one entry per answered screen, with the setup script version | [setup script](../../templates/agent-setup/setup-script.json) | planned |
-| S3 | `autonomy.policy` record: level plus per-action-class overrides over read, write, external, spend, and credential, read on every action, with no default value | [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) | planned |
+| S3 | `autonomy.policy` record: level plus per-action-class overrides over read, write, external, spend, and credential, read on every action, with no default value | [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) | implemented in seed (autonomy-policy contract) |
 | S4 | Route kinds on the model ladder: subscription, own key, local model, each a kind plus a label, never a credential | [ADR-0004](../adr/0004-model-access-routes.md), [model access](../product/model-access.md) | planned |
 | S5 | A question record: the action, the setting that caused it, the target, and the answer | [first-run setup](../product/first-run-setup.md) | planned |
 
@@ -53,7 +53,7 @@ because the other slices read them.
 
 | Slice | What it adds | Comes from | Status |
 | --- | --- | --- | --- |
-| B1 | First-run setup UI that renders `setup-script.json`, with the autonomy screen opening with nothing selected | [setup script](../../templates/agent-setup/setup-script.json) | planned |
+| B1 | First-run setup UI that renders `setup-script.json`, with the autonomy screen opening with nothing selected | [setup script](../../templates/agent-setup/setup-script.json) | implemented in bloom (terminal setup, the credential store, the session gate, and the smoke) |
 | B2 | A review screen where every answer carries its Change link, and Change opens that exact setting | [first-run setup](../product/first-run-setup.md) | planned |
 | B3 | The questions inbox, with the question-card shape and its setting link | [first-run setup](../product/first-run-setup.md) | planned |
 | B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md) | planned |
