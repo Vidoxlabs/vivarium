@@ -3,6 +3,17 @@
 Newest first. One entry per slice: what landed, the pull request, and the pins at that time.
 Times are ET.
 
+## 28 November 2026
+
+**One-command setup and the pinned-tree doctor** — PR #16. `npm run setup` checks Node 22.13
+or newer, brings every system to its recorded commit, installs the dependencies of the
+systems that have any, and prints the next step; running it again changes nothing and it
+never needs a key. `npm run doctor` reports, per system, its pin, its version, and whether
+its own tests pass at that pin, plus bloom's install state — and says `setup: not available
+at this pin` until the pinned bloom grows a setup command. `docs/operability.md` records the
+clone-to-session path with labels, and the README gains a "Run it" section. Pins unchanged.
+
+
 ## 25 November 2026
 
 **Brief vocabulary in the agent setup** — PR #10. The schema's `autonomy.overrides` now uses the
