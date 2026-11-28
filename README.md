@@ -91,6 +91,33 @@ Already cloned it without the systems? Run `git submodule update --init --recurs
 
 `npm run check` is offline and deterministic. It fails when a generated file drifts from the pins, when a submodule is not at its gitlink, when a relative link or a `systems/` path does not resolve, or when a public-safety rule trips. `npm test` runs the unit tests for the tool itself.
 
+## Run it
+
+One command sets a fresh clone up for use: it checks Node.js 22.13 or newer, brings every
+system to its recorded commit, and installs the dependencies of the systems that have any
+(today, bloom's). It needs no key, and running it again changes nothing. **Implemented.**
+
+```bash
+npm run setup
+npm run doctor
+```
+
+`npm run doctor` reports, per system, its pin, its version, and whether its own tests pass
+at that pin, and for bloom whether its dependencies are installed. It never prints an
+endpoint, a key, or a path outside the repository's own layout. **Implemented.**
+
+The steps after that are the first-run setup screens — choosing a model route, a workflow
+style, and an autonomy level, with nothing preselected — and a first agent session on the
+person's own machine. Those are `specified` today
+([first-run setup](docs/product/first-run-setup.md), [the operability table](docs/operability.md)):
+the pinned bloom runs a scripted demo that needs no key, and its terminal has no setup
+command yet, which the doctor says plainly.
+
+```bash
+cd systems/bloom
+npm run demo
+```
+
 ## How changes flow
 
 1. **Change a system in its own repository.** A pull request there, its own tests, its own review. Nothing in this repository edits a submodule.
