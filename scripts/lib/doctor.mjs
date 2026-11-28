@@ -87,7 +87,7 @@ export function bloomSetupState({ root, systemPath, runner = spawnSync }) {
   const result = runner(process.execPath, [script, 'setup', '--status', '--json'], { encoding: 'utf8' });
   let state = null;
   try {
-    state = JSON.parse((result.stdout ?? '').trim().split('\n').at(-1));
+    state = JSON.parse((result.stdout ?? '').trim());
   } catch {
     state = null;
   }

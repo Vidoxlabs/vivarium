@@ -141,6 +141,7 @@ test('the bloom setup state comes from bloom own command, and carries no persona
   fs.mkdirSync(path.join(root, 'systems', 'bloom', 'node_modules'));
   const runner = (command, args, options) => {
     assert.equal(args.at(-2), '--status');
+    // bloom answers with pretty JSON over several lines; the doctor reads the whole body.
     return {
       status: 0,
       stdout: JSON.stringify({
@@ -149,7 +150,7 @@ test('the bloom setup state comes from bloom own command, and carries no persona
         policy: { level: 2, id: 'policy-one' },
         definition: { displayName: 'A very personal name', character: 'private words' },
         routes: [{ kind: 'local-model', label: 'On this machine', runnable: true }]
-      }) + '\n',
+      }, null, 2) + '\n',
       stderr: ''
     };
   };
