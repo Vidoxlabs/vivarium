@@ -98,7 +98,7 @@
       "role": "Testing from outside the call path: shape, behavior, consistency, operational probes",
       "owns": [
         "shape, behavior, consistency, and operational probes",
-        "a family grid runner that tests the pinned tree from outside",
+        "a cross-system grid runner that tests the pinned tree from outside",
         "setup and pairing probes for the app"
       ]
     }

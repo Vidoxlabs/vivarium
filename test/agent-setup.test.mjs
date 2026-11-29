@@ -15,67 +15,72 @@ const examples = ['planner', 'builder', 'researcher'].map((name) => ({
   document: JSON.parse(fs.readFileSync(path.join(DIR, `${name}.json`), 'utf8'))
 }));
 
-test('every example agent validates against the schema', () => {
+// The pinned seed's grammar is the authority for tool ids. A fresh clone without its
+// submodules skips this check; the umbrella's own health check reports the missing
+// submodule, and CI always runs with every system present.
+const seedToolId = path.join(REPO_ROOT, 'systems', 'seed', 'src', 'tool-id.mjs');
+const grammarAvailable = fs.existsSync(seedToolId);
+
+test('every example template validates against the schema', () => {
   for (const { name, document } of examples) {
     const violations = validate(schema, document);
     assert.deepEqual(violations, [], `${name} does not validate`);
     assert.equal(document.schema, 1);
+    assert.equal(document.kind, 'agent.template');
   }
 });
 
-test('the schema declares autonomy as required with no default anywhere', () => {
+test('the schema requires the placeholder autonomy and declares no default anywhere', () => {
   assert.ok(schema.required.includes('autonomy'));
-  assert.ok(schema.properties.autonomy.required.includes('level'));
+  assert.equal(schema.properties.autonomy.const, 'chosen-in-setup');
   assert.deepEqual(defaultsIn(schema), []);
-  assert.ok(!JSON.stringify(schema.properties.autonomy).includes('"default"'));
-});
-
-test('the autonomy overrides use the five action classes the brief uses', () => {
-  const classes = Object.keys(schema.properties.autonomy.properties.overrides.properties);
-  assert.deepEqual(classes, ['read', 'write', 'external', 'spend', 'credential']);
-  for (const { name, document } of examples) {
-    for (const key of Object.keys(document.autonomy.overrides ?? {})) {
-      assert.ok(classes.includes(key), `${name} uses an unknown action class: ${key}`);
-    }
-  }
+  assert.ok(!JSON.stringify(schema).includes('"default"'));
 });
 
 test('every example leaves the autonomy level to the person', () => {
   for (const { name, document } of examples) {
-    assert.equal(document.autonomy.level, 'chosen-in-setup', name);
+    assert.equal(document.autonomy, 'chosen-in-setup', name);
   }
 });
 
-test('an agent with no autonomy level is rejected', () => {
+test('a level a running agent could hold is refused in a template', () => {
   const document = JSON.parse(JSON.stringify(examples[0].document));
-  delete document.autonomy;
-  const violations = validate(schema, document);
-  assert.ok(violations.some((violation) => violation.path.endsWith('autonomy')));
-});
-
-test('a preselected level in an example would fail the placeholder test, so the shape is checked', () => {
-  const document = JSON.parse(JSON.stringify(examples[0].document));
-  document.autonomy.level = 3;
-  // A real definition may hold a level the person chose; the schema allows 1 to 5.
-  assert.deepEqual(validate(schema, document), []);
-  // What the schema does not allow is a level outside the range or an unknown word.
-  document.autonomy.level = 6;
-  assert.equal(validate(schema, document).length, 1);
-  document.autonomy.level = 'default';
-  assert.equal(validate(schema, document).length, 1);
+  document.autonomy = { level: 3 };
+  assert.equal(validate(schema, document).length, 1, 'an object autonomy fails the const');
+  document.autonomy = 3;
+  assert.equal(validate(schema, document).length, 1, 'a bare number fails the const');
+  document.autonomy = null;
+  assert.equal(validate(schema, document).length, 1, 'null fails the const');
 });
 
 test('a key is not a route: modelRoutes carries a kind and a label only', () => {
   const document = JSON.parse(JSON.stringify(examples[0].document));
-  document.modelRoutes[0] = { kind: 'api-key', key: 'placed-at-runtime' };
+  document.modelRoutes[0] = { kind: 'api-key', label: 'Mine', key: 'placed-at-runtime' };
   const violations = validate(schema, document);
   assert.ok(violations.some((violation) => violation.message.includes('not an allowed property')));
 });
 
-test('an unknown context route is rejected', () => {
+test('a field that would hold a credential is refused by the closed shape', () => {
   const document = JSON.parse(JSON.stringify(examples[0].document));
-  document.contextRoutes = ['clipboard'];
-  assert.equal(validate(schema, document).length, 1);
+  document.apiKey = 'placed-at-runtime';
+  assert.ok(validate(schema, document).some((violation) => violation.path.endsWith('apiKey')));
+  document.toolScope = ['repo.shell'];
+  assert.ok(validate(schema, document).length >= 1, 'a two-segment id fails the grammar shape');
+});
+
+test('every tool scope id passes the pinned seed grammar', { skip: !grammarAvailable && 'the seed submodule is not initialized' }, async () => {
+  const { parseToolId } = await import(`file://${seedToolId}`);
+  for (const { name, document } of examples) {
+    for (const id of document.toolScope) {
+      assert.doesNotThrow(() => parseToolId(id), `${name} carries an id outside the grammar: ${id}`);
+    }
+  }
+});
+
+test('the setup script shipped here is the copy the pinned bloom renders', { skip: !fs.existsSync(path.join(REPO_ROOT, 'systems', 'bloom', 'src', 'setup', 'setup-script.json')) && 'the bloom submodule is not initialized' }, () => {
+  const here = fs.readFileSync(path.join(DIR, 'setup-script.json'));
+  const shipped = fs.readFileSync(path.join(REPO_ROOT, 'systems', 'bloom', 'src', 'setup', 'setup-script.json'));
+  assert.ok(here.equals(shipped), 'the two setup scripts differ byte for byte');
 });
 
 test('setup lists the eight steps in order, each with a change-later path', () => {

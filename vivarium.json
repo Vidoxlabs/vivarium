@@ -7,8 +7,8 @@
       "path": "systems/seed",
       "url": "https://github.com/Vidoxlabs/seed",
       "branch": "main",
-      "commit": "0d158cd7e1fb5098162c98d303ddde8172001062",
-      "version": "0.10.0",
+      "commit": "3308eb64d10d389837ee113c9dbfb0606206cb29",
+      "version": "0.12.0",
       "license": "MIT",
       "layer": "floor",
       "role": "Harness floor: run records, tool identity, provider adapters, the shared contracts",
@@ -27,7 +27,7 @@
       "path": "systems/capillary",
       "url": "https://github.com/Vidoxlabs/capillary",
       "branch": "main",
-      "commit": "0caa855cca2780f29d1d11167f4f352ba28ee9f5",
+      "commit": "a4b119e6851315d97fe2f7763fabd380d7208ad0",
       "version": "1.3.0",
       "license": "MIT",
       "layer": "peer",
@@ -104,7 +104,7 @@
       "path": "systems/bloom",
       "url": "https://github.com/Vidoxlabs/bloom",
       "branch": "main",
-      "commit": "4e61cca4ec1d158cd592afcd56a3280489aceedf",
+      "commit": "c1e4365c8d20381c7ef49e5b0394f957dd782bac",
       "version": "0.12.0",
       "license": "MIT",
       "layer": "composer",
@@ -119,11 +119,11 @@
       "importsToday": [
         {
           "name": "drosera",
-          "pin": "7a396c0fa6aeee9eb20f9df0f88bd8992560407b"
+          "pin": "34c5c29c15f1d1f8baa6de6d5016f4809d68f098"
         },
         {
           "name": "seed",
-          "pin": "0d158cd7e1fb5098162c98d303ddde8172001062"
+          "pin": "3308eb64d10d389837ee113c9dbfb0606206cb29"
         }
       ],
       "agentsFile": "systems/bloom/AGENTS.md"
@@ -140,7 +140,7 @@
       "role": "Testing from outside the call path: shape, behavior, consistency, operational probes",
       "owns": [
         "shape, behavior, consistency, and operational probes",
-        "a family grid runner that tests the pinned tree from outside",
+        "a cross-system grid runner that tests the pinned tree from outside",
         "setup and pairing probes for the app"
       ],
       "importsToday": [],

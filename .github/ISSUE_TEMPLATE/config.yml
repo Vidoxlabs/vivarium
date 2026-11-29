@@ -23,7 +23,7 @@ contact_links:
     about: Issues about the desktop or web app, setup, or the head agent.
   - name: trellis
     url: https://github.com/Vidoxlabs/trellis/issues
-    about: Issues about probes, verdicts, or the family grid.
+    about: Issues about probes, verdicts, or checks across the seven systems.
   - name: Documentation hub
     url: https://github.com/Vidoxlabs/docs/issues
     about: Issues about the synced documentation pages.

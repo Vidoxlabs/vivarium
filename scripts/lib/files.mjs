@@ -87,7 +87,7 @@ export function markdownFiles(root) {
 }
 
 /**
- * TypeScript sources outside the submodules. The family is plain JavaScript.
+ * TypeScript sources outside the submodules. The systems use plain JavaScript.
  * @param {string} root
  * @returns {string[]}
  */
