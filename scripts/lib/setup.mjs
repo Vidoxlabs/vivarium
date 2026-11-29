@@ -125,8 +125,8 @@ export function runSetup({ root, runner = spawnSync, log = () => {} }) {
     log(`${system.name}: dependencies installed`);
   }
   const next = [
-    'next: npm run doctor reports every system, its pin, and whether its own tests pass',
-    'then: run bloom\'s scripted demo — see "Run it" in README.md'
+    'next: npm start opens the workspace',
+    'optional: npm run doctor reports the pinned systems and whether their own tests pass'
   ].join('\n');
   log(next);
   return { ok: true, installed, next };

@@ -134,7 +134,7 @@ test('setup brings every system to its pin, installs only what has dependencies,
   assert.equal(calls[0].command, 'npm');
   assert.deepEqual(calls[0].args, ['install', '--package-lock=false']);
   assert.ok(calls[0].cwd.endsWith('bloom'));
-  assert.ok(lines.some((line) => line.startsWith('next:')));
+  assert.ok(lines.some((line) => line.startsWith('next: npm start')));
   // Every gitlink is materialized after setup, including the one that started bare.
   const status = execFileSync('git', ['submodule', 'status'], { cwd: root, encoding: 'utf8' });
   assert.ok(!/^-/.test(status.trim().split('\n')[0]) || !status.split('\n').some((line) => line.startsWith('-')));
