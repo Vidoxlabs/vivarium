@@ -5,6 +5,12 @@ Times are ET.
 
 ## 29 November 2026
 
+**Chat-first onboarding specification.** [ADR-0006](adr/0006-chat-first-onboarding.md) and
+[the first-run spec](product/first-run-setup.md) specify immediate Guide chat, starter safety,
+local model discovery, the scripted fallback, and resumable personalization. The existing
+setup script remains the advanced path. The pinned implementation is described in
+[operability](operability.md).
+
 **Desktop shell options and pairing-record specification** — PR #21.
 Adds `docs/product/desktop-shell-and-pairing.md` (`planned`) comparing desktop shell options
 over the local web workspace (recommending a system-webview shell with OS credential stores

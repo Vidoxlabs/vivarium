@@ -11,6 +11,7 @@ discussion: the discussion belongs in the pull request that lands it.
 | [0003](0003-first-run-setup-and-no-default-autonomy.md) | First-run setup and no default autonomy | Accepted |
 | [0004](0004-model-access-routes.md) | Model access routes | Accepted |
 | [0005](0005-web-app-context-routes.md) | Web-app context routes | Accepted |
+| [0006](0006-chat-first-onboarding.md) | Chat-first onboarding | Proposed |
 
 ## Statuses
 
