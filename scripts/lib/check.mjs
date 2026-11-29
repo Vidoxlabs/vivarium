@@ -5,7 +5,7 @@ import { CONFIG_FILE, MANIFEST_FILE, MAP_FILE, MARKERS, README_FILE } from './pa
 import { indexGitlink, checkoutHead, git, submoduleStatus } from './git.mjs';
 import { readConfig, normaliseUrl } from './config.mjs';
 import { readSystemFacts } from './facts.mjs';
-import { buildManifest, serializeManifest } from './manifest.mjs';
+import { buildManifest, byName, serializeManifest } from './manifest.mjs';
 import { buildGenerated, extractBlock, hasBlock } from './map.mjs';
 import { checkLinks } from './links.mjs';
 import { loadNeedles, scanText } from './scrub.mjs';
@@ -48,12 +48,11 @@ export function parseGitmodules(text) {
  * @returns {Record<string, string>}
  */
 export function readPins(root, config) {
-  const status = submoduleStatus(root);
   /** @type {Record<string, string>} */
   const pins = {};
   for (const system of config.systems) {
-    const entry = status.find((item) => item.path === system.path);
-    if (entry) pins[system.name] = entry.commit;
+    const pin = indexGitlink(root, system.path);
+    if (pin) pins[system.name] = pin;
   }
   return pins;
 }
@@ -156,12 +155,30 @@ function checkDrift(root, config, manifest, findings) {
 }
 
 /**
+ * Compare dependency declarations with the corresponding umbrella gitlinks.
+ * @param {ReturnType<typeof buildManifest>} manifest
+ * @param {Finding[]} findings
+ */
+function checkDependencyPins(manifest, findings) {
+  const systems = byName(manifest);
+  for (const system of manifest.systems) {
+    for (const { name, pin } of system.importsToday) {
+      const dependency = systems.get(name);
+      if (!dependency || dependency.commit.startsWith(pin)) continue;
+      add(findings, `${system.path}/package.json`, 'dependency-pin',
+        `${system.name} imports ${name} at ${pin}, but Vivarium pins ${name} at ${dependency.commit}`);
+    }
+  }
+}
+
+/**
  * 6.2: every submodule is initialised, at its gitlink, and readable.
  * @param {string} root
  * @param {ReturnType<typeof readConfig>} config
+ * @param {ReturnType<typeof readPins>} pins
  * @param {Finding[]} findings
  */
-function checkHealth(root, config, findings) {
+function checkHealth(root, config, pins, findings) {
   const status = submoduleStatus(root);
   for (const system of config.systems) {
     const entry = status.find((item) => item.path === system.path);
@@ -177,7 +194,7 @@ function checkHealth(root, config, findings) {
       add(findings, system.path, 'health', 'submodule has merge conflicts');
     }
     const head = checkoutHead(root, system.path);
-    const gitlink = indexGitlink(root, system.path);
+    const gitlink = pins[system.name];
     if (head && gitlink && head !== gitlink) {
       add(findings, system.path, 'health', 'checked-out commit differs from the gitlink');
     }
@@ -238,8 +255,9 @@ export function runChecks({ root, commits }) {
   const manifest = buildManifest({ root, config, pins });
 
   checkDrift(root, config, manifest, findings);
+  checkDependencyPins(manifest, findings);
   checkSetupScriptCopy(root, findings);
-  checkHealth(root, config, findings);
+  checkHealth(root, config, pins, findings);
 
   const documents = markdownFiles(root).map((file) => ({ file, text: readText(root, file) }));
   for (const finding of checkLinks(root, documents)) findings.push(finding);

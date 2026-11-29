@@ -41,6 +41,29 @@ jobs:
         if: github.event_name == 'pull_request'
         run: node scripts/vivarium.mjs check --commits "origin/${{ github.base_ref }}..HEAD"
 
+  bloom-locked-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+      - name: Check bloom locked git pins
+        working-directory: systems/bloom
+        run: node scripts/check-locked-git-pins.mjs
+      - name: Install bloom from the committed lockfile
+        working-directory: systems/bloom
+        run: |
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="url.${GITHUB_SERVER_URL}/.insteadOf" \
+          GIT_CONFIG_VALUE_0="ssh://git@${GITHUB_SERVER_URL#*://}/" npm ci
+      - name: Confirm bloom lockfile unchanged
+        working-directory: systems/bloom
+        run: git diff --exit-code -- package-lock.json
+
   systems:
     name: systems (${{ matrix.system }})
     runs-on: ubuntu-latest

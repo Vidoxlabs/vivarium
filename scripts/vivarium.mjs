@@ -30,7 +30,7 @@ const USAGE = `Usage: node scripts/vivarium.mjs <command>
   sync    Move every system to the latest main, regenerate the manifest, the map,
           and the generated blocks in README.md. Writes .sync-summary.txt.
   map     Regenerate only the map and status blocks from the current pins.
-  check   Offline checks: drift, submodule health, cross-links, scrub, TypeScript.
+  check   Offline checks: drift, dependency pins, submodule health, links, scrub, TypeScript.
           --commits <range>   also scan the commit messages in that range
 `;
 
