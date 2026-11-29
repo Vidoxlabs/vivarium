@@ -5,6 +5,7 @@ Status: `implemented` in the pinned bloom's terminal (`bloom setup`, with `--ans
 autonomy-policy contracts hold the records, and the umbrella's check holds the two copies of
 the setup script byte-identical. The subscription route is recorded and typed as not
 runnable yet, by decision, until the vendor sign-in programs the product names exist.
+The [operability table](../operability.md) records the status of the web first-run screen.
 
 ## Purpose
 

@@ -66,7 +66,7 @@ because the other slices read them.
 | T1 | A setup probe: the eight steps render, and the autonomy step renders with no choice made | [setup script](../../templates/agent-setup/setup-script.json) | planned |
 | T2 | A pairing probe: a companion that cannot be reached inbound, and a token that stops working after revoke | [context access](../product/context-access.md) | planned |
 | T3 | A route probe per web route, asserting the route's source appears in the packet | [context access](../product/context-access.md) | planned |
-| T4 | A family grid entry for this repository's pins, so a bump is tested from outside before it merges | [ADR-0001](../adr/0001-umbrella-with-submodules.md) | planned |
+| T4 | A cross-system grid entry for this repository's pins, so a bump is tested from outside before it merges | [ADR-0001](../adr/0001-umbrella-with-submodules.md) | planned |
 
 ## What is not in this list
 

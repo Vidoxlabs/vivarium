@@ -68,7 +68,7 @@ export function readSystemFacts(root, systemPath) {
 }
 
 /**
- * Dependencies a system pins to another family repository, e.g.
+ * Dependencies a system pins to another system repository, e.g.
  * `"@vidoxlabs/seed": "github:Vidoxlabs/seed#<sha>"`.
  * @param {Record<string, any>} pkg
  * @returns {{ name: string, pin: string }[]} sorted by name
