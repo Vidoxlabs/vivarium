@@ -119,3 +119,33 @@ jobs:
       - name: Run bloom's secret-free end-to-end smoke at the pin
         working-directory: systems/bloom
         run: npm run smoke
+
+  desktop:
+    name: desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - name: Check out the umbrella with every system
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+      - name: Test the umbrella
+        run: npm test
+      - name: Check the pinned tree
+        run: npm run check
+      - name: Set up the pinned systems
+        run: npm run setup
+      - name: Verify the pinned systems
+        run: npm run doctor
+      - name: Smoke test the pinned Bloom
+        working-directory: systems/bloom
+        run: npm run smoke
