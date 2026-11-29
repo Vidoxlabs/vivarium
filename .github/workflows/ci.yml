@@ -138,10 +138,10 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22.13.1
-      - name: Verify the umbrella
-        run: |
-          npm test
-          npm run check
+      - name: Test the umbrella
+        run: npm test
+      - name: Check the pinned tree
+        run: npm run check
       - name: Set up the pinned systems
         run: npm run setup
       - name: Verify the pinned systems
