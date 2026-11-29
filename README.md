@@ -93,50 +93,27 @@ Already cloned it without the systems? Run `git submodule update --init --recurs
 
 ## Run it
 
-One command sets a fresh clone up for use: it checks Node.js 22.13 or newer, brings every
-system to its recorded commit, and installs the dependencies of the systems that have any
-(today, bloom's). It needs no key, and running it again changes nothing. **Implemented.**
+With Node.js 22.13 or newer, run these commands from the Vivarium checkout.
 
 ```bash
 npm run setup
-npm run doctor
+npm start
 ```
 
-`npm run doctor` reports, per system, its pin, its version, and whether its own tests
-pass at that pin, and for bloom it adds the install state, whether setup is complete,
-whether a route can answer, and the chosen autonomy level, read through bloom's own
-command. It never prints an endpoint, a key, or a path outside the repository's own
-layout. **Implemented.**
+Open the workspace link printed in your terminal. The chat-first workspace opens with
+Guide and uses a declared local model when available. Without one, it opens a labelled
+scripted demo. You can keep chatting, connect a local model, or personalize assistants
+with Guide. See the [first-run specification](docs/product/first-run-setup.md) and the
+[pinned checkout evidence](docs/operability.md).
 
-Then complete terminal setup and open a session with your own model route.
-These commands use the pinned bloom checkout directly (**implemented**).
+`npm run setup` brings the seven systems to their recorded commits and installs the
+needed dependencies. `npm run doctor` is optional and reports each system's test verdict
+at its pin, along with Bloom's setup status.
 
-```bash
-cd systems/bloom
-node bin/bloom.mjs setup
-node bin/bloom.mjs doctor
-mkdir -p demo-workspace
-node bin/bloom.mjs chat --workspace demo-workspace
-```
-
-`bloom setup` walks the eight steps ([specified here](docs/product/first-run-setup.md),
-[the script as data](templates/agent-setup/setup-script.json)): model routes, workflow
-style, the autonomy level (nothing is preselected; you pick 1 to 5), how questions reach
-you, context routes, and your first agent. For an own-key route, enter the key in your
-operating system's credential prompt. The Windows adapter has been tested in CI with a
-synthetic credential. The subscription route is **specified**. Sessions require completed
-setup and a ready route. The scripted demo runs without your own model route:
-
-```bash
-npm run demo
-```
-
-Run `npm start` from the bloom checkout and open the address shown in the terminal. When
-setup is incomplete, the local web workspace runs first-run setup and writes the same
-records as the terminal (**implemented**, tested offline with a stub provider and in CI on
-Linux, macOS, and Windows). See the [operability table](docs/operability.md) for each
-step's evidence. The CI smoke at the bloom pin tests setup from a fixture, a headless
-session with a stub provider, a read, a write, a command, and the session export.
+Use **Advanced setup** in the workspace to reach the eight steps. The terminal path is
+also available as `node bin/bloom.mjs setup` in the Bloom checkout. If you choose your
+own API key, enter it through your operating system's credential prompt. Cloud model
+calls use the existing terminal sandbox route. Subscription access is **specified**.
 
 ## How changes flow
 
