@@ -158,7 +158,8 @@ test('the system map document repeats the diagram and lists the pins', () => {
   const doc = buildSystemMapDoc(manifest);
   assert.match(doc, /^# System map/);
   assert.ok(doc.includes('```mermaid'));
-  assert.match(doc, /\| \[seed\]\(https:\/\/github\.com\/Vidoxlabs\/seed\) \| floor \|/);
+  assert.match(doc, /\| \[seed\]\(\.\.\/systems\/seed\) \| floor \| Harness floor \| `0d158cd` \|/);
+  assert.match(doc, /\[README status table\]\(\.\.\/README\.md#status\)/);
 });
 
 test('blocks can be detected, extracted, and replaced in place', () => {

@@ -50,9 +50,9 @@ export function submoduleStatus(root) {
  * @returns {string | null}
  */
 export function indexGitlink(root, submodulePath) {
-  const result = git(['ls-tree', 'HEAD', '--', submodulePath], { cwd: root, allowFailure: true });
+  const result = git(['ls-files', '--stage', '--', submodulePath], { cwd: root, allowFailure: true });
   if (!result.ok || !result.stdout.trim()) return null;
-  const match = /^160000 commit ([0-9a-f]{40,64})\t/.exec(result.stdout.trim());
+  const match = /^160000 ([0-9a-f]{40,64}) 0\t/.exec(result.stdout.trim());
   return match ? match[1] : null;
 }
 

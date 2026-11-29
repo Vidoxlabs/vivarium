@@ -17,7 +17,7 @@ names it. `observed` requires a dated run with recorded evidence.
 | O6 | The local web workspace uses the same setup records and policy as the terminal. Real turns require completed setup. | implemented | bloom's web workspace reads the same readiness, exercised by its session tests. |
 | O7 | CI runs a secret-free end-to-end smoke: setup from an answers fixture, then one headless session against a fake chat-completions provider started inside the test, a write and a command passing through the gate, then session export asserted. | implemented | bloom's `npm run smoke`, run by its CI on every desktop and by the umbrella's `smoke` job at the pin |
 | O8 | The Windows credential adapter prompts through Windows, stores the credential, and checks presence without reading the value into the application. | implemented | bloom #28. Tested with a stub and in Windows CI with a synthetic credential. |
-| O9 | The local web workspace can present the first-run setup when setup is incomplete. | specified | [First-run setup](product/first-run-setup.md). The web screen depends on a bloom pin that contains it. |
+| O9 | The local web workspace presents the first-run setup when setup is incomplete, using the same steps and records as the terminal. | implemented | bloom's web first-run flow ([First-run setup](product/first-run-setup.md)), tested with a stub provider and in CI on Linux, macOS, and Windows. |
 | O10 | The subscription route can use a person's existing subscription. | specified | [Model access](product/model-access.md). Vendor sign-in is pending. |
 
 ## Verify the pinned checkout
@@ -28,14 +28,14 @@ names it. `observed` requires a dated run with recorded evidence.
   install state, setup state, route state, and chosen level, read through bloom's own
   command.
 - The pinned bloom: `bloom setup` (interactive, `--answers`, `--template`, `--status`),
-  model keys in the OS credential store, sessions gated on setup and level, the scripted
-  demo, `bloom doctor`, and the end-to-end smoke, all offline with no key.
-- CI proves the same path: the umbrella runs its checks, each system's tests at its pin,
-  and the smoke job; bloom runs its suite on three desktops, its browser check, and the
-  smoke.
+  web first-run setup, model keys in the OS credential store, sessions gated on setup and
+  level, the scripted demo, `bloom doctor`, and the end-to-end smoke, all offline with no
+  key.
+- The umbrella checks that systems' dependency pins agree with the pins it records and
+  runs `npm ci` at the bloom pin. It also runs each system's tests at its pin and the smoke
+  job. Bloom runs its suite on three desktops, its browser check, and the smoke.
 
 ## What is still to ship
 
-Web first-run setup depends on a bloom pin that contains the screen. Subscription access
-depends on vendor sign-in. The desktop shell is planned in the
+Subscription access depends on vendor sign-in. The desktop shell is planned in the
 [system roadmap](roadmap/system-work.md).

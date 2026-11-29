@@ -68,7 +68,7 @@ export function readSystemFacts(root, systemPath) {
 }
 
 /**
- * Dependencies a system pins to another system repository, e.g.
+ * Dependencies a system pins to another system, e.g.
  * `"@vidoxlabs/seed": "github:Vidoxlabs/seed#<sha>"`.
  * @param {Record<string, any>} pkg
  * @returns {{ name: string, pin: string }[]} sorted by name
@@ -84,8 +84,9 @@ export function readImportsToday(pkg) {
         /^github:Vidoxlabs\/([a-z]+)#([0-9a-f]{7,40})$/.exec(spec) ??
         /^https:\/\/github\.com\/Vidoxlabs\/([a-z]+)(?:\.git)?#([0-9a-f]{7,40})$/.exec(spec);
       if (!match) continue;
-      found.set(match[1], { name: match[1], pin: match[2] });
+      const [, name, pin] = match;
+      found.set(`${name}#${pin}`, { name, pin });
     }
   }
-  return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return [...found.values()].sort((a, b) => a.name.localeCompare(b.name) || a.pin.localeCompare(b.pin));
 }

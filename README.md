@@ -22,7 +22,7 @@ bloom is Vivarium's user interface; the other six systems are the parts behind i
 | [myosotis](https://github.com/Vidoxlabs/myosotis) | Memory: consent to keep, structural forget | peer |
 | [drosera](https://github.com/Vidoxlabs/drosera) | Tools: tool faces, skills, hooks, cookbooks | peer |
 | [aestivation](https://github.com/Vidoxlabs/aestivation) | Review and delegation: plans, verdicts, questions to the person, the assembly gate | peer |
-| bloom | User interface: terminal setup, local web workspace, and head agent. The desktop shell is planned. | composer |
+| [bloom](https://github.com/Vidoxlabs/bloom) | User interface: terminal setup, local web workspace, and head agent. The desktop shell is planned. | composer |
 | [trellis](https://github.com/Vidoxlabs/trellis) | Testing from outside the call path: shape, behavior, consistency, operational probes | outside |
 
 The floor holds the contracts. The four peers do not import each other; they meet at seed. bloom is the only composer: it is where a person raises an agent and where the parts are put together. trellis tests from outside the call path, so a failure in the tree is not a failure the tree can hide.
@@ -40,8 +40,8 @@ flowchart BT
     trellis["trellis · probes"]:::outside
     seed["seed · harness floor"]:::floor
 
-    bloom -->|imports drosera 7a396c0| drosera
-    bloom -->|imports seed ecabdb9| seed
+    bloom -->|imports drosera 34c5c29| drosera
+    bloom -->|imports seed 3308eb6| seed
     bloom -.->|contracts| seed
     capillary -.->|contracts| seed
     myosotis -.->|contracts| seed
@@ -69,12 +69,12 @@ Solid is an import today, labelled with the pinned short SHA. Dashed is a contra
 <!-- vivarium:status:start -->
 | System | Pin | Version | CI |
 | --- | --- | --- | --- |
-| seed | [ecabdb9](https://github.com/Vidoxlabs/seed/commit/ecabdb9c6aa8e0692e37aba5ae05de83e11f89af) | 0.12.0 | [![seed tests](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml) |
-| capillary | [0caa855](https://github.com/Vidoxlabs/capillary/commit/0caa855cca2780f29d1d11167f4f352ba28ee9f5) | 1.3.0 | [![capillary tests](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml) |
+| seed | [3308eb6](https://github.com/Vidoxlabs/seed/commit/3308eb64d10d389837ee113c9dbfb0606206cb29) | 0.12.0 | [![seed tests](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml) |
+| capillary | [a4b119e](https://github.com/Vidoxlabs/capillary/commit/a4b119e6851315d97fe2f7763fabd380d7208ad0) | 1.3.0 | [![capillary tests](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml) |
 | myosotis | [4c7a8b8](https://github.com/Vidoxlabs/myosotis/commit/4c7a8b8ef632c8b36a2f92d9be6d1cefdcf10db9) | 1.2.0 | [![myosotis tests](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml) |
 | drosera | [34c5c29](https://github.com/Vidoxlabs/drosera/commit/34c5c29c15f1d1f8baa6de6d5016f4809d68f098) | 2.4.0 | [![drosera tests](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml) |
 | aestivation | [f506c9e](https://github.com/Vidoxlabs/aestivation/commit/f506c9e9a25017ea354e68861ce9112e90d73374) | 0.5.0 | [![aestivation tests](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml) |
-| bloom | [1c7a038](https://github.com/Vidoxlabs/bloom/commit/1c7a038da31f4e5814fa3368096440cac484aec0) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
+| bloom | [c1e4365](https://github.com/Vidoxlabs/bloom/commit/c1e4365c8d20381c7ef49e5b0394f957dd782bac) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
 | trellis | [76d59fb](https://github.com/Vidoxlabs/trellis/commit/76d59fb1edb6b7093ae8a42ca29e4bfbd524f5e1) | 0.8.0 | [![trellis tests](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml) |
 <!-- vivarium:status:end -->
 
@@ -131,12 +131,12 @@ setup and a ready route. The scripted demo runs without your own model route:
 npm run demo
 ```
 
-Run `npm start` from the bloom checkout and open the address shown in the terminal. The
-local web workspace uses the same completed setup (**implemented**). The web first-run
-screen is **specified** and pending a bloom pin that ships it. See the
-[operability table](docs/operability.md) for each step's evidence. The CI smoke at the bloom
-pin tests setup from a fixture, a headless session
-with a stub provider, a read, a write, a command, and the session export.
+Run `npm start` from the bloom checkout and open the address shown in the terminal. When
+setup is incomplete, the local web workspace runs first-run setup and writes the same
+records as the terminal (**implemented**, tested offline with a stub provider and in CI on
+Linux, macOS, and Windows). See the [operability table](docs/operability.md) for each
+step's evidence. The CI smoke at the bloom pin tests setup from a fixture, a headless
+session with a stub provider, a read, a write, a command, and the session export.
 
 ## How changes flow
 
