@@ -1,4 +1,4 @@
-<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: c238b8dabe4e57b2 -->
+<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 03cdc8892f6db078 -->
 
 # Vivarium workspace
 
