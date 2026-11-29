@@ -11,7 +11,8 @@ across the public repositories and Bloom's dependency pin sync (`@vidoxlabs/seed
 `@vidoxlabs/drosera`). Regenerates `vivarium.json`, `docs/system-map.md`, and the generated
 `README.md` blocks.
 Pins at landing: seed `147837b`, capillary `8436366`, myosotis `206c7a8`, drosera `1b49e5f`,
-aestivation `de803ba`, bloom `8becfd1`, trellis `c0fc6e5`.
+aestivation `de803ba`, bloom `8becfd1`, trellis `c0fc6e5`. Submodule gitlinks and Bloom
+dependency pins verified aligned by `npm run check`.
 
 ## 28 November 2026
 
