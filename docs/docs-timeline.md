@@ -5,6 +5,13 @@ Times are ET.
 
 ## 29 November 2026
 
+**Desktop shell options and pairing-record specification** — PR #21.
+Adds `docs/product/desktop-shell-and-pairing.md` (`planned`) comparing desktop shell options
+over the local web workspace (recommending a system-webview shell with OS credential stores
+and signed per-OS updates) and drafting the outbound-only `pairing.request` and
+`pairing.record` contract linked from `docs/roadmap/system-work.md` (`B4`, `B5`). Leaves
+`docs/adr/0005-web-app-context-routes.md` untouched and pins unchanged.
+
 **Final system pins and plain-wording close-out** — PR #20.
 Moves all seven submodule pins to their final `main` commits after the plain-wording sweep
 across the public repositories and Bloom's dependency pin sync (`@vidoxlabs/seed` and
