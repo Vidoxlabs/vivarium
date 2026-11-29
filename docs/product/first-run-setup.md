@@ -13,12 +13,12 @@ Guide is the sole starter template. People can keep chatting when they skip that
 
 ### Model discovery and fallback
 
-- **D12 — local discovery.** At start, Bloom makes bounded list-model calls to known
-  local model server defaults using loopback-only connections. Discovery sends no user
-  content or credentials, follows no redirects, and makes no off-machine requests. When a model is found, Bloom identifies it, shows
-  **Found a model on this computer**, and provides an off switch. The switch persists the
-  choice and returns the starter chat to the demo when automatic discovery is disabled.
-  The person can also configure a local model explicitly.
+- **D12 — declared local routes.** At start, Bloom can check a model route declared in
+  its launch settings. The same-machine check uses a bounded list-model request, sends
+  no user content or credentials, and follows no redirects. Bloom includes no bundled
+  service addresses. A successful check identifies the model, shows **Found a model on
+  this computer**, and provides an off switch. The person can also connect a local model
+  in the workspace.
 - **D13 — scripted demo.** With no usable local model, Guide runs in the scripted demo.
   Label the chat and its replies as a demo so the person knows they are scripted.
   **Connect a model** is the single action for seeing plain local setup guidance and

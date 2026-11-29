@@ -14,8 +14,10 @@ hard to experience the workspace before deciding how to use it.
 
 ## Decision
 
-Open the workspace into a chat with Guide. Bounded loopback-only discovery can find
-a local model with no credentials, user content, redirects, or off-machine requests. The person can turn discovery off.
+Open the workspace into a chat with Guide. Bloom can check a local model route declared in
+its launch settings. Discovery stays on the machine and sends no credentials or user content.
+The workspace offers a manual local connection and a discovery off switch. The owner chose
+**Use declared local routes (Recommended)** in the 29 November 2026 onboarding discussion.
 When there is no model, show a labelled scripted demo and a **Connect a model** action.
 The current cloud route stays in the terminal and the browser does not take a key.
 
@@ -41,9 +43,9 @@ without blocking the first chat. The product reports which mode is in use.
 reading a folder even after someone opens it. Scoped read access is part of the starter
 policy.
 
-**Ask for an endpoint before providing chat.** This avoids automatic discovery but puts a
-second prerequisite in front of the workspace. Discovery is bounded, stays on the computer,
-and can be turned off.
+**Probe bundled service defaults.** This makes probing work without a declared route.
+Requiring the person to declare the route keeps the call predictable and leaves the demo
+available immediately.
 
 **Bundle a model.** This increases the install and hardware requirements. The scripted demo
 provides a walk-through, and a user can connect a local model when they need inference.
