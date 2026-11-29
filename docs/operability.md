@@ -28,9 +28,9 @@ without its evidence.
 - The pinned bloom: `bloom setup` (interactive, `--answers`, `--template`, `--status`),
   model keys in the OS credential store, sessions gated on setup and level, the scripted
   demo, `bloom doctor`, and the end-to-end smoke, all offline with no key.
-- CI proves the same path: the umbrella runs its checks, each system's tests at its pin,
-  and the smoke job; bloom runs its suite on three desktops, its browser check, and the
-  smoke.
+- The umbrella checks that systems' dependency pins agree with the pins it records and
+  runs `npm ci` at the bloom pin. It also runs each system's tests at its pin and the smoke
+  job. Bloom runs its suite on three desktops, its browser check, and the smoke.
 
 ## The one gap that stays open
 
