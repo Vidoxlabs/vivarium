@@ -56,8 +56,8 @@ because the other slices read them.
 | B1 | First-run setup UI that renders `setup-script.json`, with the autonomy screen opening with nothing selected | [setup script](../../templates/agent-setup/setup-script.json) | implemented in bloom (terminal setup, the credential store, the session gate, and the smoke) |
 | B2 | A review screen where every answer carries its Change link, and Change opens that exact setting | [first-run setup](../product/first-run-setup.md) | planned |
 | B3 | The questions inbox, with the question-card shape and its setting link | [first-run setup](../product/first-run-setup.md) | planned |
-| B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md) | planned |
-| B5 | Desktop shell and web shell, both reading the same agent definition and autonomy policy | [ADR-0005](../adr/0005-web-app-context-routes.md) | planned |
+| B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
+| B5 | Desktop shell and web shell, both reading the same agent definition and autonomy policy | [ADR-0005](../adr/0005-web-app-context-routes.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
 
 ## trellis
 
