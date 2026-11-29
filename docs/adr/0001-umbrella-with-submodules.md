@@ -52,8 +52,8 @@ release cadence is worth more than the convenience.
 
 **A package-only umbrella.** Publish the seven to a registry and pin versions in a
 `package.json`. It would remove submodules, and it would hide the code a person is meant to
-read: this is an open, local-first family, and a version number is not a snapshot you can
-inspect. It also needs a publish decision for every system. Rejected.
+read. Exact revisions let readers inspect the code for this open, local-first platform.
+Publishing would also require a separate decision for every system. Rejected.
 
 **A docs-only index.** One README that links the seven repositories, no pins. It would be
 trivial to maintain and it would tell a code agent nothing about which commits work together.

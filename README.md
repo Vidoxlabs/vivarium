@@ -9,7 +9,7 @@ Seven systems, one agent platform.
 
 Vivarium is a personal agent platform. A person raises an assistant with a character and a job, gives it memory they consent to keep, and works alongside it: it reads what they point it at, asks before it acts outside its bounds, and leaves a record of what it did. It runs on the person's own machine first, and every route it takes to a model, a file, or a service is one the person switched on.
 
-This repository is the umbrella, not the product. It pins the seven systems at exact commits, records what each one owns, and gives a code agent the context it needs to work in the family without guessing. No product code lives here: the code lives in the seven repositories, and this tree is the one snapshot that says which code that is.
+This repository pins the seven systems at exact commits and records what each one owns. The seven repositories hold the product code. This tree records which revisions work together.
 
 bloom is Vivarium's user interface; the other six systems are the parts behind it.
 
@@ -22,7 +22,7 @@ bloom is Vivarium's user interface; the other six systems are the parts behind i
 | [myosotis](https://github.com/Vidoxlabs/myosotis) | Memory: consent to keep, structural forget | peer |
 | [drosera](https://github.com/Vidoxlabs/drosera) | Tools: tool faces, skills, hooks, cookbooks | peer |
 | [aestivation](https://github.com/Vidoxlabs/aestivation) | Review and delegation: plans, verdicts, questions to the person, the assembly gate | peer |
-| [bloom](https://github.com/Vidoxlabs/bloom) | User interface: the desktop and web app, first-run setup, the head agent; the only composer | composer |
+| [bloom](https://github.com/Vidoxlabs/bloom) | User interface: terminal setup, local web workspace, and head agent. The desktop shell is planned. | composer |
 | [trellis](https://github.com/Vidoxlabs/trellis) | Testing from outside the call path: shape, behavior, consistency, operational probes | outside |
 
 The floor holds the contracts. The four peers do not import each other; they meet at seed. bloom is the only composer: it is where a person raises an agent and where the parts are put together. trellis tests from outside the call path, so a failure in the tree is not a failure the tree can hide.
@@ -108,31 +108,35 @@ whether a route can answer, and the chosen autonomy level, read through bloom's 
 command. It never prints an endpoint, a key, or a path outside the repository's own
 layout. **Implemented.**
 
-Then the first-run setup and a session, on this machine, with your own model route
-(**implemented** in the pinned bloom):
+Then complete terminal setup and open a session with your own model route.
+These commands use the pinned bloom checkout directly (**implemented**).
 
 ```bash
 cd systems/bloom
-npx bloom setup          # or: npm link, then bloom setup
-bloom chat --workspace <a throwaway folder>
+node bin/bloom.mjs setup
+node bin/bloom.mjs doctor
+mkdir -p demo-workspace
+node bin/bloom.mjs chat --workspace demo-workspace
 ```
 
 `bloom setup` walks the eight steps ([specified here](docs/product/first-run-setup.md),
 [the script as data](templates/agent-setup/setup-script.json)): model routes, workflow
 style, the autonomy level (nothing is preselected; you pick 1 to 5), how questions reach
-you, context routes, and your first agent. An own-key route can store the key through
-your computer's credential store, and the value never passes through bloom. Sessions
-refuse to start until setup completes and a route is ready; the scripted `--demo` runtime
-needs none of it:
+you, context routes, and your first agent. For an own-key route, enter the key in your
+operating system's credential prompt. The Windows adapter has been tested in CI with a
+synthetic credential. The subscription route is **specified**. Sessions require completed
+setup and a ready route. The scripted demo runs without your own model route:
 
 ```bash
 npm run demo
 ```
 
-CI proves the same path with no secrets: the umbrella runs a smoke job at the pin, and
-bloom's own `npm run smoke` walks setup from a fixture, one headless session against a
-fake provider started inside the test, one read, one write and one command through the
-autonomy gate, and the session export.
+Run `npm start` from the bloom checkout and open the address shown in the terminal. When
+setup is incomplete, the local web workspace runs first-run setup and writes the same
+records as the terminal (**implemented**, tested offline with a stub provider and in CI on
+Linux, macOS, and Windows). See the [operability table](docs/operability.md) for each
+step's evidence. The CI smoke at the bloom pin tests setup from a fixture, a headless
+session with a stub provider, a read, a write, a command, and the session export.
 
 ## How changes flow
 
@@ -146,7 +150,7 @@ autonomy gate, and the session export.
 | Where | What it is |
 | --- | --- |
 | [docs](https://github.com/Vidoxlabs/docs) | The documentation hub, with every system's documentation synced |
-| [videsign](https://github.com/Vidoxlabs/videsign) | The design canon, including the family banner system |
+| videsign | The design canon, including the shared banner system |
 | [docs/system-map.md](docs/system-map.md) | The generated map and the full pin table |
 | [AGENTS.md](AGENTS.md) | The context file a code agent reads before touching the tree |
 | [docs/product/](docs/product/) | The product specs: naming, first-run setup, model access, context access |

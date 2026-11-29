@@ -12,9 +12,8 @@ feature runs today. The framing it serves is [the design brief](../vision/design
   because it may serve more than one product and it already syncs every system's
   documentation.
 
-The family rule from the systems themselves: public repositories use only proper nouns of
-things a public repository backs, plus generalized role terms. Vivarium is an ordinary word,
-which fits that rule.
+Public repositories name only things backed by a public repository and use plain terms for
+other roles. Vivarium is an ordinary word and the product's name.
 
 ## How the seven read in user-facing copy
 
