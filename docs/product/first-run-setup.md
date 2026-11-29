@@ -68,11 +68,14 @@ what the person opened or enabled. People can change or revoke routes in setting
 
 ## Existing installations
 
+Bloom checks for a saved cloud provider before evaluating setup completion. Refusing a cloud
+provider preserves the saved setup progress for the terminal route.
+
 | Existing state | What opens |
 | --- | --- |
-| Finished setup | The workspace with the person's own agents and settings |
-| Unfinished setup | Guide with starter safety and an offer to resume the saved setup |
-| Configured cloud provider | `EGRESS_REFUSED` in the local web workspace. Use the existing terminal route. |
+| Saved cloud provider, with either setup state | `EGRESS_REFUSED` in the local web workspace. Use the existing terminal route. |
+| Finished setup without a saved cloud provider | The workspace with the person's own agents and settings |
+| Unfinished setup without a saved cloud provider | Guide with starter safety and an offer to resume the saved setup |
 
 Saving a setup answer, finishing setup, or connecting a model takes effect in the current
 workspace. The person can keep the conversation open while settings change.
