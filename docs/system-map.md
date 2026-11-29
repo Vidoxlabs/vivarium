@@ -15,8 +15,8 @@ flowchart BT
     trellis["trellis · probes"]:::outside
     seed["seed · harness floor"]:::floor
 
-    bloom -->|imports drosera 34c5c29| drosera
-    bloom -->|imports seed 3308eb6| seed
+    bloom -->|imports drosera 1b49e5f| drosera
+    bloom -->|imports seed 147837b| seed
     bloom -.->|contracts| seed
     capillary -.->|contracts| seed
     myosotis -.->|contracts| seed
@@ -42,10 +42,10 @@ Solid is an import today, labelled with the pinned short SHA. Dashed is a contra
 
 | System | Layer | Role | Pin | Version |
 | --- | --- | --- | --- | --- |
-| [seed](https://github.com/Vidoxlabs/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | [3308eb6](https://github.com/Vidoxlabs/seed/commit/3308eb64d10d389837ee113c9dbfb0606206cb29) | 0.12.0 |
-| [capillary](https://github.com/Vidoxlabs/capillary) | peer | Context: bounded retrieval with sources attached, and relations | [a4b119e](https://github.com/Vidoxlabs/capillary/commit/a4b119e6851315d97fe2f7763fabd380d7208ad0) | 1.3.0 |
-| [myosotis](https://github.com/Vidoxlabs/myosotis) | peer | Memory: consent to keep, structural forget | [4c7a8b8](https://github.com/Vidoxlabs/myosotis/commit/4c7a8b8ef632c8b36a2f92d9be6d1cefdcf10db9) | 1.2.0 |
-| [drosera](https://github.com/Vidoxlabs/drosera) | peer | Tools: tool faces, skills, hooks, cookbooks | [34c5c29](https://github.com/Vidoxlabs/drosera/commit/34c5c29c15f1d1f8baa6de6d5016f4809d68f098) | 2.4.0 |
-| [aestivation](https://github.com/Vidoxlabs/aestivation) | peer | Review and delegation: plans, verdicts, questions to the person, the assembly gate | [f506c9e](https://github.com/Vidoxlabs/aestivation/commit/f506c9e9a25017ea354e68861ce9112e90d73374) | 0.5.0 |
-| [bloom](https://github.com/Vidoxlabs/bloom) | composer | User interface: the desktop and web app, first-run setup, the head agent; the only composer | [c1e4365](https://github.com/Vidoxlabs/bloom/commit/c1e4365c8d20381c7ef49e5b0394f957dd782bac) | 0.12.0 |
-| [trellis](https://github.com/Vidoxlabs/trellis) | outside | Testing from outside the call path: shape, behavior, consistency, operational probes | [76d59fb](https://github.com/Vidoxlabs/trellis/commit/76d59fb1edb6b7093ae8a42ca29e4bfbd524f5e1) | 0.8.0 |
+| [seed](https://github.com/Vidoxlabs/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | [147837b](https://github.com/Vidoxlabs/seed/commit/147837b9c2c264b1d95730f39553474c47918b84) | 0.12.0 |
+| [capillary](https://github.com/Vidoxlabs/capillary) | peer | Context: bounded retrieval with sources attached, and relations | [8436366](https://github.com/Vidoxlabs/capillary/commit/8436366efaabf525c442b84ecec7c0c24b7c4ee4) | 1.3.0 |
+| [myosotis](https://github.com/Vidoxlabs/myosotis) | peer | Memory: consent to keep, structural forget | [206c7a8](https://github.com/Vidoxlabs/myosotis/commit/206c7a82dd18a5ef23029f9866cf450d26b7d917) | 1.2.0 |
+| [drosera](https://github.com/Vidoxlabs/drosera) | peer | Tools: tool faces, skills, hooks, cookbooks | [1b49e5f](https://github.com/Vidoxlabs/drosera/commit/1b49e5f05f2ddcae69820a606e86ab8aad810df0) | 2.4.0 |
+| [aestivation](https://github.com/Vidoxlabs/aestivation) | peer | Review and delegation: plans, verdicts, questions to the person, the assembly gate | [de803ba](https://github.com/Vidoxlabs/aestivation/commit/de803badda9e9ea12712c2d8fbcdec2a9ddac1ad) | 0.5.0 |
+| [bloom](https://github.com/Vidoxlabs/bloom) | composer | User interface: the desktop and web app, first-run setup, the head agent; the only composer | [8becfd1](https://github.com/Vidoxlabs/bloom/commit/8becfd119addb158f78513c332cbb16289e9195b) | 0.12.0 |
+| [trellis](https://github.com/Vidoxlabs/trellis) | outside | Testing from outside the call path: shape, behavior, consistency, operational probes | [c0fc6e5](https://github.com/Vidoxlabs/trellis/commit/c0fc6e538b37e390bddc9c412c110a99d5c1cd92) | 0.8.0 |
