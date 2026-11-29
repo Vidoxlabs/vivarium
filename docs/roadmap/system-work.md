@@ -1,8 +1,7 @@
 # System work
 
-Status: `planned`. Every item below is a slice for a later task **in that system's own
-repository**. Nothing here is a claim that the work exists, and nothing here opens a pull
-request or an issue in a system repository.
+Each row names work in the system that owns it. `Planned` rows name a future slice,
+`specified` rows link to a design, and `implemented` rows name code exercised by tests.
 
 Order within a system is the order to build. Across systems, seed's contracts come first,
 because the other slices read them.
@@ -16,6 +15,7 @@ because the other slices read them.
 | S3 | `autonomy.policy` record: level plus per-action-class overrides over read, write, external, spend, and credential, read on every action, with no default value | [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) | implemented in seed (autonomy-policy contract) |
 | S4 | Route kinds on the model ladder: subscription, own key, local model, each a kind plus a label, never a credential | [ADR-0004](../adr/0004-model-access-routes.md), [model access](../product/model-access.md) | planned |
 | S5 | A question record: the action, the setting that caused it, the target, and the answer | [first-run setup](../product/first-run-setup.md) | planned |
+| S6 | Explicit starter autonomy origin, replaced by a level the person chooses | [Chat-first onboarding](../adr/0006-chat-first-onboarding.md) | specified |
 
 ## capillary
 
@@ -58,6 +58,8 @@ because the other slices read them.
 | B3 | The questions inbox, with the question-card shape and its setting link | [first-run setup](../product/first-run-setup.md) | planned |
 | B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
 | B5 | Desktop shell and web shell, both reading the same agent definition and autonomy policy | [ADR-0005](../adr/0005-web-app-context-routes.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
+| B6 | Start in Guide chat with local discovery, labelled demo fallback, and advanced setup access | [First-run setup](../product/first-run-setup.md) | specified |
+| B7 | Personalize assistants in chat with skip, pause, and resume | [First-run setup](../product/first-run-setup.md) | specified |
 
 ## trellis
 
