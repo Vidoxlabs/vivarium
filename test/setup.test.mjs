@@ -3,11 +3,13 @@ import test from 'node:test';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { makeTree } from './helpers.mjs';
 import { MINIMUM_NODE, nodeSatisfies, parseNodeVersion, runNpm, runSetup, systemDependencies } from '../scripts/lib/setup.mjs';
 
-// The fixture's submodule URLs are local paths, and git only clones those with the local
+// The fixture's submodules use file URLs so Git reads the same config on each platform.
+// Git only clones those with the local
 // transport allowed. Real clones use https URLs and never see this. Env-based config
 // reaches every git the fixture and the setup lib spawn; repo-local config would not.
 process.env.GIT_CONFIG_COUNT = '1';
@@ -44,7 +46,7 @@ function umbrella({ systems }) {
     }))
   };
   const gitmodules = systems
-    .map(({ name, repo }) => `[submodule "${name}"]\n\tpath = systems/${name}\n\turl = ${repo.root}`)
+    .map(({ name, repo }) => `[submodule "${name}"]\n\tpath = systems/${name}\n\turl = ${pathToFileURL(repo.root).href}`)
     .join('\n');
   const root = makeTree({ 'systems.config.json': JSON.stringify(config, null, 2), '.gitmodules': gitmodules + '\n' });
   gitIn(root, ['init', '-q']);
@@ -132,7 +134,7 @@ test('setup brings every system to its pin, installs only what has dependencies,
   assert.equal(calls[0].command, 'npm');
   assert.deepEqual(calls[0].args, ['install', '--package-lock=false']);
   assert.ok(calls[0].cwd.endsWith('bloom'));
-  assert.ok(lines.some((line) => line.startsWith('next:')));
+  assert.ok(lines.some((line) => line.startsWith('next: npm start')));
   // Every gitlink is materialized after setup, including the one that started bare.
   const status = execFileSync('git', ['submodule', 'status'], { cwd: root, encoding: 'utf8' });
   assert.ok(!/^-/.test(status.trim().split('\n')[0]) || !status.split('\n').some((line) => line.startsWith('-')));
