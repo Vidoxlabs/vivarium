@@ -1,3 +1,5 @@
+<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 03cdc8892f6db078 -->
+
 # Vivarium workspace
 
 Vivarium is a public repository. Everything committed here can be read by anyone, so write
