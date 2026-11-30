@@ -44,10 +44,10 @@ See the [README status table](../README.md#status) for commit details and CI res
 
 | System | Layer | Role | Pin | Version |
 | --- | --- | --- | --- | --- |
-| [seed](../systems/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | `cd65202` | 0.12.0 |
-| [capillary](../systems/capillary) | peer | Context: bounded retrieval with sources attached, and relations | `8436366` | 1.3.0 |
-| [myosotis](../systems/myosotis) | peer | Memory: consent to keep, structural forget | `206c7a8` | 1.2.0 |
-| [drosera](../systems/drosera) | peer | Tools: tool faces, skills, hooks, cookbooks | `1b49e5f` | 2.4.0 |
+| [seed](../systems/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | `3acc358` | 0.12.0 |
+| [capillary](../systems/capillary) | peer | Context: bounded retrieval with sources attached, and relations | `7e8adde` | 1.3.0 |
+| [myosotis](../systems/myosotis) | peer | Memory: consent to keep, structural forget | `a4def81` | 1.2.0 |
+| [drosera](../systems/drosera) | peer | Tools: tool faces, skills, hooks, cookbooks | `aacc589` | 2.4.0 |
 | [aestivation](../systems/aestivation) | peer | Review and delegation: plans, verdicts, questions to the person, the assembly gate | `de803ba` | 0.5.0 |
 | [bloom](../systems/bloom) | composer | User interface: the desktop and web app, first-run setup, the head agent; the only composer | `26ba597` | 0.12.0 |
-| [trellis](../systems/trellis) | outside | Testing from outside the call path: shape, behavior, consistency, operational probes | `c0fc6e5` | 0.8.0 |
+| [trellis](../systems/trellis) | outside | Testing from outside the call path: shape, behavior, consistency, operational probes | `654bc61` | 0.8.0 |
