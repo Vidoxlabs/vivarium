@@ -13,15 +13,20 @@ pull request stack.
    open a pull request for this step.
 3. Run `npm run setup`, `npm run doctor`, `npm test`, and `npm run check`. Doctor should
    report seven passing systems. From `systems/bloom`, run `npm ci` and `npm run smoke`.
-4. Open the pull request against `main`. Review the umbrella checks, all seven system
-   tests, and the pinned smoke on its current head. Follow the squash and review rules in
+4. Run `npm start` and send a message to Guide. Open the pull request against `main`.
+   Review the umbrella checks, all seven system tests, and the pinned smoke on its current
+   head across Linux, macOS, and Windows. Follow the squash and review rules in
    [AGENTS.md](AGENTS.md).
 
-## First use with your own model route
+## Start and choose a model
 
-Follow [Run it](README.md#run-it). Choose your autonomy level during setup. If you choose
-an own-key route, enter the key through your operating system's credential prompt. Use
-`bloom doctor` to confirm the route and run the first session in a folder you chose for testing.
+Follow [Run it](README.md#run-it) to open the workspace. **Connect a model** shows how
+to connect a model on this computer. Guide offers personalization, including a choice of
+safety level. The workspace uses the starter policy until that choice is made.
+
+Use **Advanced setup** for the eight-step path. For an own-key route, run the existing
+terminal setup and enter the key in the operating system prompt. `bloom doctor` checks
+the configured route. Cloud model calls continue to use the terminal sandbox.
 
 ## Actions and owner settings
 

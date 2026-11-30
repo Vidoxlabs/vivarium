@@ -16,7 +16,7 @@ flowchart BT
     seed["seed · harness floor"]:::floor
 
     bloom -->|imports drosera 1b49e5f| drosera
-    bloom -->|imports seed 147837b| seed
+    bloom -->|imports seed cd65202| seed
     bloom -.->|contracts| seed
     capillary -.->|contracts| seed
     myosotis -.->|contracts| seed
@@ -44,10 +44,10 @@ See the [README status table](../README.md#status) for commit details and CI res
 
 | System | Layer | Role | Pin | Version |
 | --- | --- | --- | --- | --- |
-| [seed](../systems/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | `147837b` | 0.12.0 |
+| [seed](../systems/seed) | floor | Harness floor: run records, tool identity, provider adapters, the shared contracts | `cd65202` | 0.12.0 |
 | [capillary](../systems/capillary) | peer | Context: bounded retrieval with sources attached, and relations | `8436366` | 1.3.0 |
 | [myosotis](../systems/myosotis) | peer | Memory: consent to keep, structural forget | `206c7a8` | 1.2.0 |
 | [drosera](../systems/drosera) | peer | Tools: tool faces, skills, hooks, cookbooks | `1b49e5f` | 2.4.0 |
 | [aestivation](../systems/aestivation) | peer | Review and delegation: plans, verdicts, questions to the person, the assembly gate | `de803ba` | 0.5.0 |
-| [bloom](../systems/bloom) | composer | User interface: the desktop and web app, first-run setup, the head agent; the only composer | `8becfd1` | 0.12.0 |
+| [bloom](../systems/bloom) | composer | User interface: the desktop and web app, first-run setup, the head agent; the only composer | `26ba597` | 0.12.0 |
 | [trellis](../systems/trellis) | outside | Testing from outside the call path: shape, behavior, consistency, operational probes | `c0fc6e5` | 0.8.0 |
