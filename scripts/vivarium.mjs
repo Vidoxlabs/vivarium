@@ -17,13 +17,20 @@ import { buildManifest, serializeManifest } from './lib/manifest.mjs';
 import { buildGenerated, hasBlock, replaceBlock } from './lib/map.mjs';
 import { readPins, runChecks } from './lib/check.mjs';
 import { diffPins, formatSummary, buildBumpBody } from './lib/summary.mjs';
+import { runSetup } from './lib/setup.mjs';
+import { runDoctor, renderDoctor } from './lib/doctor.mjs';
 
 const USAGE = `Usage: node scripts/vivarium.mjs <command>
 
+  setup   One command after cloning: check Node, bring every system to its recorded
+          commit, install the dependencies of the systems that have any, print the next
+          step. Needs no key; running it again changes nothing.
+  doctor  Report every system's pin, version, and whether its own tests pass at that pin.
+          --json   print the report as JSON instead of lines
   sync    Move every system to the latest main, regenerate the manifest, the map,
           and the generated blocks in README.md. Writes .sync-summary.txt.
   map     Regenerate only the map and status blocks from the current pins.
-  check   Offline checks: drift, submodule health, cross-links, scrub, TypeScript.
+  check   Offline checks: drift, dependency pins, submodule health, links, scrub, TypeScript.
           --commits <range>   also scan the commit messages in that range
 `;
 
@@ -104,6 +111,22 @@ function map() {
   process.stdout.write('regenerated vivarium.json, docs/system-map.md, and the README blocks\n');
 }
 
+function setup() {
+  const result = runSetup({ root: REPO_ROOT, log: (line) => process.stdout.write(`${line}\n`) });
+  if (!result.ok) {
+    process.stderr.write(`${result.reason}\n`);
+    process.exitCode = 1;
+  }
+}
+
+function doctor(args) {
+  const json = args.includes('--json');
+  const report = runDoctor({ root: REPO_ROOT, log: () => {} });
+  if (json) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+  else process.stdout.write(`${renderDoctor(report)}\n`);
+  if (!report.node.satisfies || report.systems.some((system) => system.tests === 'fail')) process.exitCode = 1;
+}
+
 /**
  * @param {string[]} args
  */
@@ -125,6 +148,12 @@ function check(args) {
 
 const [command, ...rest] = process.argv.slice(2);
 switch (command) {
+  case 'setup':
+    setup();
+    break;
+  case 'doctor':
+    doctor(rest);
+    break;
   case 'sync':
     sync();
     break;

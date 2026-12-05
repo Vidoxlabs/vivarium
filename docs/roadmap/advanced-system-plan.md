@@ -164,12 +164,11 @@ turns ([src](../../systems/aestivation/src/intent.mjs)) and corrections
 Goal: the person sees what an agent will do, answers exactly what it asked, and
 can change any answer at the setting it came from.
 
-**Today**: the terminal commands and the coding loop are the working surface —
-bloom's ledger keeps the capability `specified` with its three slices
-`landed` ([capability index](../../systems/bloom/docs/capabilities/index.json)),
-and the README describes them as implemented; reconciling that label is bloom's
-own task. The setup script the screens will render is
-[specified](../../templates/agent-setup/setup-script.json).
+**Today** (`implemented` at the pinned commit): bloom renders the eight-step first-run
+setup in the terminal with nothing preselected ([capability index](../../systems/bloom/docs/capabilities/index.json)),
+stores model keys through the OS credential store, gates every session on completed
+setup and the chosen autonomy level, and runs a secret-free end-to-end smoke in CI. The
+questions inbox UI and pairing remain the open slices here.
 
 **Advanced slices.**
 
@@ -189,7 +188,7 @@ own task. The setup script the screens will render is
 Goal: the tree is tested from outside the call path, so no system can hide a
 failure — and the verdicts are dated evidence, not vibes.
 
-**Today** (`implemented` at the pinned commit): trellis scores the family grid
+**Today** (`implemented` at the pinned commit): trellis scores the cross-system grid
 ([src](../../systems/trellis/src/grid.mjs)), runs point probes
 ([src](../../systems/trellis/src/probes.mjs)) and keeps per-point scoring
 ([src](../../systems/trellis/src/score.mjs)).
@@ -199,7 +198,7 @@ failure — and the verdicts are dated evidence, not vibes.
 | Slice | What it adds | Extends / depends on |
 | --- | --- | --- |
 | The probe set, with negative tests | One probe per guarantee — setup with no preselected autonomy, definitions, admission, provenance, consent and forget, plan holds, delegation authority, trace integrity, provider neutrality, boundaries, hygiene — each asserting both the pass and the refusal | T1 to T3, grown |
-| Dated verdicts on revisions | A verdict says pass, fail or unknown for a named revision, and unknown is a recorded state when evidence is missing — never a silent pass | With the family grid |
+| Dated verdicts on revisions | A verdict records pass, fail, or unknown for a named revision. Missing evidence yields unknown. | With the cross-system grid |
 | The pairing probe | A companion that cannot be reached inbound, and a token that stops working after revoke | T2 |
 | A grid entry per pin | Every repository's pin is tested from outside before it merges, so the umbrella cannot drift ahead of what it pins | T4 |
 | Fail-closed is tested too | A missing corpus, an unreadable record and an absent policy fail with a stated error and a nonzero exit — the tests assert the refusal, not just the happy path | Cross-cutting |

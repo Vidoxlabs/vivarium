@@ -9,6 +9,9 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "setup": "node scripts/vivarium.mjs setup",
+    "start": "npm --prefix systems/bloom start --",
+    "doctor": "node scripts/vivarium.mjs doctor",
     "sync": "node scripts/vivarium.mjs sync",
     "check": "node scripts/vivarium.mjs check",
     "map": "node scripts/vivarium.mjs map",

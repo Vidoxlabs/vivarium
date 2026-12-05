@@ -41,6 +41,29 @@ jobs:
         if: github.event_name == 'pull_request'
         run: node scripts/vivarium.mjs check --commits "origin/${{ github.base_ref }}..HEAD"
 
+  bloom-locked-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+      - name: Check bloom locked git pins
+        working-directory: systems/bloom
+        run: node scripts/check-locked-git-pins.mjs
+      - name: Install bloom from the committed lockfile
+        working-directory: systems/bloom
+        run: |
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="url.${GITHUB_SERVER_URL}/.insteadOf" \
+          GIT_CONFIG_VALUE_0="ssh://git@${GITHUB_SERVER_URL#*://}/" npm ci
+      - name: Confirm bloom lockfile unchanged
+        working-directory: systems/bloom
+        run: git diff --exit-code -- package-lock.json
+
   systems:
     name: systems (${{ matrix.system }})
     runs-on: ubuntu-latest
@@ -73,3 +96,56 @@ jobs:
       - name: Run the system's own tests at the pin
         working-directory: systems/${{ matrix.system }}
         run: npm test
+
+  smoke:
+    name: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the umbrella with every system
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+
+      - name: One command setup
+        run: npm run setup
+
+      - name: Run bloom's secret-free end-to-end smoke at the pin
+        working-directory: systems/bloom
+        run: npm run smoke
+
+  desktop:
+    name: desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - name: Check out the umbrella with every system
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.1
+      - name: Test the umbrella
+        run: npm test
+      - name: Check the pinned tree
+        run: npm run check
+      - name: Set up the pinned systems
+        run: npm run setup
+      - name: Verify the pinned systems
+        run: npm run doctor
+      - name: Smoke test the pinned Bloom
+        working-directory: systems/bloom
+        run: npm run smoke

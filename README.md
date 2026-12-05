@@ -9,7 +9,7 @@ Seven systems, one agent platform.
 
 Vivarium is a personal agent platform. A person raises an assistant with a character and a job, gives it memory they consent to keep, and works alongside it: it reads what they point it at, asks before it acts outside its bounds, and leaves a record of what it did. It runs on the person's own machine first, and every route it takes to a model, a file, or a service is one the person switched on.
 
-This repository is the umbrella, not the product. It pins the seven systems at exact commits, records what each one owns, and gives a code agent the context it needs to work in the family without guessing. No product code lives here: the code lives in the seven repositories, and this tree is the one snapshot that says which code that is.
+This repository pins the seven systems at exact commits and records what each one owns. The seven repositories hold the product code. This tree records which revisions work together.
 
 bloom is Vivarium's user interface; the other six systems are the parts behind it.
 
@@ -22,7 +22,7 @@ bloom is Vivarium's user interface; the other six systems are the parts behind i
 | [myosotis](https://github.com/Vidoxlabs/myosotis) | Memory: consent to keep, structural forget | peer |
 | [drosera](https://github.com/Vidoxlabs/drosera) | Tools: tool faces, skills, hooks, cookbooks | peer |
 | [aestivation](https://github.com/Vidoxlabs/aestivation) | Review and delegation: plans, verdicts, questions to the person, the assembly gate | peer |
-| [bloom](https://github.com/Vidoxlabs/bloom) | User interface: the desktop and web app, first-run setup, the head agent; the only composer | composer |
+| [bloom](https://github.com/Vidoxlabs/bloom) | User interface: terminal setup, local web workspace, and head agent. The desktop shell is planned. | composer |
 | [trellis](https://github.com/Vidoxlabs/trellis) | Testing from outside the call path: shape, behavior, consistency, operational probes | outside |
 
 The floor holds the contracts. The four peers do not import each other; they meet at seed. bloom is the only composer: it is where a person raises an agent and where the parts are put together. trellis tests from outside the call path, so a failure in the tree is not a failure the tree can hide.
@@ -40,8 +40,8 @@ flowchart BT
     trellis["trellis · probes"]:::outside
     seed["seed · harness floor"]:::floor
 
-    bloom -->|imports drosera 7a396c0| drosera
-    bloom -->|imports seed 0d158cd| seed
+    bloom -->|imports drosera 1b49e5f| drosera
+    bloom -->|imports seed cd65202| seed
     bloom -.->|contracts| seed
     capillary -.->|contracts| seed
     myosotis -.->|contracts| seed
@@ -69,13 +69,13 @@ Solid is an import today, labelled with the pinned short SHA. Dashed is a contra
 <!-- vivarium:status:start -->
 | System | Pin | Version | CI |
 | --- | --- | --- | --- |
-| seed | [0d158cd](https://github.com/Vidoxlabs/seed/commit/0d158cd7e1fb5098162c98d303ddde8172001062) | 0.10.0 | [![seed tests](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml) |
-| capillary | [0caa855](https://github.com/Vidoxlabs/capillary/commit/0caa855cca2780f29d1d11167f4f352ba28ee9f5) | 1.3.0 | [![capillary tests](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml) |
-| myosotis | [4c7a8b8](https://github.com/Vidoxlabs/myosotis/commit/4c7a8b8ef632c8b36a2f92d9be6d1cefdcf10db9) | 1.2.0 | [![myosotis tests](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml) |
-| drosera | [34c5c29](https://github.com/Vidoxlabs/drosera/commit/34c5c29c15f1d1f8baa6de6d5016f4809d68f098) | 2.4.0 | [![drosera tests](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml) |
-| aestivation | [f506c9e](https://github.com/Vidoxlabs/aestivation/commit/f506c9e9a25017ea354e68861ce9112e90d73374) | 0.5.0 | [![aestivation tests](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml) |
-| bloom | [4e61cca](https://github.com/Vidoxlabs/bloom/commit/4e61cca4ec1d158cd592afcd56a3280489aceedf) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
-| trellis | [76d59fb](https://github.com/Vidoxlabs/trellis/commit/76d59fb1edb6b7093ae8a42ca29e4bfbd524f5e1) | 0.8.0 | [![trellis tests](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml) |
+| seed | [cd65202](https://github.com/Vidoxlabs/seed/commit/cd65202b238c8d1c4c3c26aa360e391c0c979775) | 0.12.0 | [![seed tests](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/seed/actions/workflows/ci.yml) |
+| capillary | [8436366](https://github.com/Vidoxlabs/capillary/commit/8436366efaabf525c442b84ecec7c0c24b7c4ee4) | 1.3.0 | [![capillary tests](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/capillary/actions/workflows/ci.yml) |
+| myosotis | [206c7a8](https://github.com/Vidoxlabs/myosotis/commit/206c7a82dd18a5ef23029f9866cf450d26b7d917) | 1.2.0 | [![myosotis tests](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml) |
+| drosera | [1b49e5f](https://github.com/Vidoxlabs/drosera/commit/1b49e5f05f2ddcae69820a606e86ab8aad810df0) | 2.4.0 | [![drosera tests](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml) |
+| aestivation | [de803ba](https://github.com/Vidoxlabs/aestivation/commit/de803badda9e9ea12712c2d8fbcdec2a9ddac1ad) | 0.5.0 | [![aestivation tests](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml) |
+| bloom | [26ba597](https://github.com/Vidoxlabs/bloom/commit/26ba597aaa3e0fa2f4069000b87a5b8df7d065ec) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
+| trellis | [c0fc6e5](https://github.com/Vidoxlabs/trellis/commit/c0fc6e538b37e390bddc9c412c110a99d5c1cd92) | 0.8.0 | [![trellis tests](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml) |
 <!-- vivarium:status:end -->
 
 ## Quick start
@@ -91,6 +91,30 @@ Already cloned it without the systems? Run `git submodule update --init --recurs
 
 `npm run check` is offline and deterministic. It fails when a generated file drifts from the pins, when a submodule is not at its gitlink, when a relative link or a `systems/` path does not resolve, or when a public-safety rule trips. `npm test` runs the unit tests for the tool itself.
 
+## Run it
+
+With Node.js 22.13 or newer, run these commands from the Vivarium checkout.
+
+```bash
+npm run setup
+npm start
+```
+
+Open the workspace link printed in your terminal. The chat-first workspace opens with
+Guide and uses a declared local model when available. Without one, it opens a labelled
+scripted demo. You can keep chatting, connect a local model, or personalize assistants
+with Guide. See the [first-run specification](docs/product/first-run-setup.md) and the
+[pinned checkout evidence](docs/operability.md).
+
+`npm run setup` brings the seven systems to their recorded commits and installs the
+needed dependencies. `npm run doctor` is optional and reports each system's test verdict
+at its pin, along with Bloom's setup status.
+
+Use **Advanced setup** in the workspace to reach the eight steps. The terminal path is
+also available as `node bin/bloom.mjs setup` in the Bloom checkout. If you choose your
+own API key, enter it through your operating system's credential prompt. Cloud model
+calls use the existing terminal sandbox route. Subscription access is **specified**.
+
 ## How changes flow
 
 1. **Change a system in its own repository.** A pull request there, its own tests, its own review. Nothing in this repository edits a submodule.
@@ -103,7 +127,7 @@ Already cloned it without the systems? Run `git submodule update --init --recurs
 | Where | What it is |
 | --- | --- |
 | [docs](https://github.com/Vidoxlabs/docs) | The documentation hub, with every system's documentation synced |
-| [videsign](https://github.com/Vidoxlabs/videsign) | The design canon, including the family banner system |
+| videsign | The design canon, including the shared banner system |
 | [docs/system-map.md](docs/system-map.md) | The generated map and the full pin table |
 | [AGENTS.md](AGENTS.md) | The context file a code agent reads before touching the tree |
 | [docs/product/](docs/product/) | The product specs: naming, first-run setup, model access, context access |

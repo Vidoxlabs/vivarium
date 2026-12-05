@@ -1,8 +1,7 @@
 # System work
 
-Status: `planned`. Every item below is a slice for a later task **in that system's own
-repository**. Nothing here is a claim that the work exists, and nothing here opens a pull
-request or an issue in a system repository.
+Each row names work in the system that owns it. `Planned` rows name a future slice,
+`specified` rows link to a design, and `implemented` rows name code exercised by tests.
 
 Order within a system is the order to build. Across systems, seed's contracts come first,
 because the other slices read them.
@@ -11,11 +10,12 @@ because the other slices read them.
 
 | Slice | What it adds | Comes from | Status |
 | --- | --- | --- | --- |
-| S1 | `agent.definition` record: id, display name, character, job, workflow style, model routes, context routes, tool grants, memory scope, standing rules, packs | [agent schema](../../templates/agent-setup/agent.schema.json), [first-run setup](../product/first-run-setup.md) | planned |
+| S1 | `agent.definition` record: id, display name, character, job, workflow style, model routes, tool scope, instructions, owner confirmation | [agent schema](../../templates/agent-setup/agent.schema.json), [first-run setup](../product/first-run-setup.md) | implemented in seed (agent-definition contract) |
 | S2 | `setup.answers` record: one entry per answered screen, with the setup script version | [setup script](../../templates/agent-setup/setup-script.json) | planned |
-| S3 | `autonomy.policy` record: level plus per-action-class overrides over read, write, external, spend, and credential, read on every action, with no default value | [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) | planned |
+| S3 | `autonomy.policy` record: level plus per-action-class overrides over read, write, external, spend, and credential, read on every action, with no default value | [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) | implemented in seed (autonomy-policy contract) |
 | S4 | Route kinds on the model ladder: subscription, own key, local model, each a kind plus a label, never a credential | [ADR-0004](../adr/0004-model-access-routes.md), [model access](../product/model-access.md) | planned |
 | S5 | A question record: the action, the setting that caused it, the target, and the answer | [first-run setup](../product/first-run-setup.md) | planned |
+| S6 | Explicit starter autonomy origin, replaced by a level the person chooses | [Chat-first onboarding](../adr/0006-chat-first-onboarding.md) | specified |
 
 ## capillary
 
@@ -53,11 +53,13 @@ because the other slices read them.
 
 | Slice | What it adds | Comes from | Status |
 | --- | --- | --- | --- |
-| B1 | First-run setup UI that renders `setup-script.json`, with the autonomy screen opening with nothing selected | [setup script](../../templates/agent-setup/setup-script.json) | planned |
+| B1 | First-run setup UI that renders `setup-script.json`, with the autonomy screen opening with nothing selected | [setup script](../../templates/agent-setup/setup-script.json) | implemented in bloom (terminal setup, the credential store, the session gate, and the smoke) |
 | B2 | A review screen where every answer carries its Change link, and Change opens that exact setting | [first-run setup](../product/first-run-setup.md) | planned |
 | B3 | The questions inbox, with the question-card shape and its setting link | [first-run setup](../product/first-run-setup.md) | planned |
-| B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md) | planned |
-| B5 | Desktop shell and web shell, both reading the same agent definition and autonomy policy | [ADR-0005](../adr/0005-web-app-context-routes.md) | planned |
+| B4 | The pairing screen: one-time code, expiry, device list, and revoke from either side | [context access](../product/context-access.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
+| B5 | Desktop shell and web shell, both reading the same agent definition and autonomy policy | [ADR-0005](../adr/0005-web-app-context-routes.md), [desktop shell and pairing](../product/desktop-shell-and-pairing.md) | planned |
+| B6 | Start in Guide chat with local discovery, labelled demo fallback, and advanced setup access | [First-run setup](../product/first-run-setup.md) | specified |
+| B7 | Personalize assistants in chat with skip, pause, and resume | [First-run setup](../product/first-run-setup.md) | specified |
 
 ## trellis
 
@@ -66,7 +68,7 @@ because the other slices read them.
 | T1 | A setup probe: the eight steps render, and the autonomy step renders with no choice made | [setup script](../../templates/agent-setup/setup-script.json) | planned |
 | T2 | A pairing probe: a companion that cannot be reached inbound, and a token that stops working after revoke | [context access](../product/context-access.md) | planned |
 | T3 | A route probe per web route, asserting the route's source appears in the packet | [context access](../product/context-access.md) | planned |
-| T4 | A family grid entry for this repository's pins, so a bump is tested from outside before it merges | [ADR-0001](../adr/0001-umbrella-with-submodules.md) | planned |
+| T4 | A cross-system grid entry for this repository's pins, so a bump is tested from outside before it merges | [ADR-0001](../adr/0001-umbrella-with-submodules.md) | planned |
 
 ## What is not in this list
 

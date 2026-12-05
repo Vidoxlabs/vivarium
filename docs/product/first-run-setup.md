@@ -1,147 +1,104 @@
-# First-run setup
+# Zero-setup start and conversational personalization
 
-Status: `specified`. The eight screens below are the contract bloom builds against; seed's
-records for them are `planned` and do not exist yet. Nothing on this page is implemented.
+Status: `specified`. This is the 29 November 2026 product direction for the local Bloom
+workspace. See [operability](../operability.md) for what the pinned systems run today.
 
-## Purpose
+## Open a chat
 
-A person opens Vivarium for the first time and ends up with an agent they chose: a name, a
-character, a job, a model route, a workflow style, an autonomy level, a way to be asked
-questions, and the context routes they turned on. Setup is a conversation, not a settings
-form: each screen asks one thing, explains it in plain words, and says where to change it
-later.
+After a fresh recursive clone, `npm run setup` and `npm start` bring up the workspace. Aim
+for a first chat turn in about two minutes on a clean install, with at most one click in
+Bloom. The first screen is a chat with **Guide**, a built-in `agent.template`. Guide helps
+people learn the workspace and offers to set up assistants for the jobs they describe.
+Guide is the sole starter template. People can keep chatting when they skip that offer.
 
-The machine-readable version of these eight steps is
-[`templates/agent-setup/setup-script.json`](../../templates/agent-setup/setup-script.json), so
-the setup screen renders data rather than a hand-written flow.
+### Model discovery and fallback
 
-## The eight screens
+- **D12 — declared local routes.** At start, Bloom can check a model route declared in
+  its launch settings. The same-machine check uses a bounded list-model request, sends
+  no user content or credentials, and follows no redirects. Bloom includes no bundled
+  service addresses. A successful check identifies the model, shows **Found a model on
+  this computer**, and provides an off switch. The person can also connect a local model
+  in the workspace.
+- **D13 — scripted demo.** With no usable local model, Guide runs in the scripted demo.
+  Label the chat and its replies as a demo so the person knows they are scripted.
+  **Connect a model** is the single action for seeing plain local setup guidance and
+  configuring a model. The demo needs no download or credential.
+- **D14 — own-key route.** Guide explains the route and points to the terminal command
+  that opens the operating system credential prompt (`bloom setup`, then **Use my own API
+  key**). Live cloud runs stay terminal-only,
+  require `--allow-cloud`, and run in the sandbox. The browser never asks for, receives, or
+  stores a key. Subscription access follows the separate [model access](model-access.md)
+  contract.
 
-### 1. Welcome: what this is
+### Starter safety (D11)
 
-- **Asks**: begin, or look around first and finish setup later.
-- **Copy**: "Vivarium gives you an agent you raise yourself. It remembers what you let it
-  remember, asks before it acts outside your bounds, and shows you what it did. Setup takes a
-  few minutes and every answer can be changed later."
-- **Stores**: the resume point only. Proposed record: `setup.answers`, field `progress`.
-- **Change later**: `settings.about`.
+Seed records the starter policy with explicit `starter` origin. Its read behavior matches
+level 2, within a folder the person explicitly opens. The workspace displays **Starter
+safety** and what it allows. An unopened folder grants no access. Writes, commands, external
+or irreversible actions, spend, and credentials never run automatically. External actions
+have no execution path under the starter policy. Spend and credentials always require the
+person. Starter approvals cannot create a standing permission or raise the starter policy's
+level. The person's explicit choice of an autonomy level takes effect immediately and
+replaces the starter policy. The level picker starts with every choice unselected.
 
-### 2. Model routes: where the agent thinks
+Each approval card describes one action and names the setting that caused it. **Change**
+opens that exact setting. Cards offer **Allow once**, **Always allow**, and **Refuse** when
+those choices are available. Always-allow is available only where the person's policy
+permits a standing permission. Show its effect before recording it.
 
-- **Asks**: at least one route. A subscription the person already pays for, their own API
-  key, or a model on this machine. Routes are ordered: the first that answers is used.
-- **Copy**: "Choose at least one route to a model. A subscription you already pay for, your
-  own API key, or a model running on this machine. Keys stay with you: the desktop app keeps
-  them in this computer's credential store."
-- **Stores**: the ordered route kinds and their labels. Never a key, never an endpoint. The
-  key itself goes to the operating system credential store, or to the companion when the app
-  is the web app. Proposed record: `agent.definition`, field `modelRoutes`.
-- **Change later**: `settings.models.routes`.
+## Personalize in chat
 
-### 3. Workflow style: how much you want to see
+Guide offers setup in the chat, one question at a time. Each question can be skipped.
+Someone can stop the conversation and resume at their saved step after a reload or in a
+later visit. The welcome appears once. The chat transcript persists across reloads.
 
-- **Asks**: simple or advanced.
-- **Copy**: "Simple keeps the machinery out of the way and shows the result. Advanced shows
-  the plan, the tools it used, and the settings behind each decision while the work runs."
-- **Stores**: `workflowStyle` on the agent. Changing it never changes the autonomy level.
-- **Change later**: `settings.workflow.style`.
+| Topic | What the person chooses |
+| --- | --- |
+| Assistants | Names, roles, and what each assistant should help with |
+| Model | A route, with a terminal handoff for an own-key route |
+| Autonomy | An explicit level and any available approval settings |
+| Questions | How and when to receive questions |
+| Data and context | A folder the person opens and any context routes they turn on |
 
-### 4. Autonomy: what it may do without asking
+Personalization uses the existing setup store and `setup.answers` progress. Saved agents
+and policies conform to Seed's `agent.definition` and `autonomy.policy` records. A key,
+token, or endpoint never belongs in these records. Context access is opt-in and scoped to
+what the person opened or enabled. People can change or revoke routes in settings. See
+[context access](context-access.md).
 
-- **Asks**: a level from 1 to 5, with a plain sentence per level, and an optional per-class
-  override for the five action classes the brief uses: read, reversible write, external or
-  irreversible, spend, and credential. Credentials ask at every level, including 5.
-- **No preselected option.** The screen opens with nothing chosen. There is no default in the
-  schema, no default in the setup script, and no fallback in the app: an agent cannot start
-  until the person picks. This is the rule the whole setup exists to protect
-  ([ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md)).
-- **Levels, in the product's words**: 1 Ask me first, 2 Work alongside, 3 Check in, 4 Handle it,
-  5 Run in the background. The action-class table behind them is section 2.3 of
-  [the design brief](../vision/design-brief.md).
-- **Copy**: "Pick a level. At 1 the agent proposes every step; at 5 it acts within budgets and
-  standing rules and you read the journal afterwards. Nothing is chosen for you, credentials
-  always ask, and you can change it per kind of action later."
-- **Stores**: the level and any overrides, as a policy record the runtime reads on every
-  action. Proposed record: `autonomy.policy`, with `overrides` keyed
-  `read`, `write`, `external`, `spend`, `credential`.
-- **Change later**: `settings.autonomy.level`, and `settings.autonomy.overrides` per class.
+## Existing installations
 
-### 5. Questions: how it should reach you
+Bloom checks for a saved cloud provider before evaluating setup completion. Refusing a cloud
+provider preserves the saved setup progress for the terminal route.
 
-- **Asks**: delivery (inbox, inline, or digest) and optional quiet hours.
-- **Copy**: "Choose where questions land, and when nothing may interrupt. Every question
-  names the setting that caused it, with a Change link."
-- **Stores**: `questions.delivery` and `questions.quietHours`.
-- **Change later**: `settings.questions.delivery`, `settings.questions.quietHours`.
+| Existing state | What opens |
+| --- | --- |
+| Saved cloud provider, with either setup state | `EGRESS_REFUSED` in the local web workspace. Use the existing terminal route. |
+| Finished setup without a saved cloud provider | The workspace with the person's own agents and settings |
+| Unfinished setup without a saved cloud provider | Guide with starter safety and an offer to resume the saved setup |
 
-### 6. Context routes: what it may read
+Saving a setup answer, finishing setup, or connecting a model takes effect in the current
+workspace. The person can keep the conversation open while settings change.
 
-- **Asks**: which of the five routes are on. Upload and drag-in, connected accounts, a
-  browser extension, the agent's own browser, a paired companion. Each can be on or off, and
-  each says what it reaches before it is turned on.
-  See [context-access.md](context-access.md).
-- **Copy**: "Turn on the routes you want. On the web, the agent reaches your device only
-  through these: files you drop in, connected accounts, a browser extension, its own browser,
-  or a paired companion. You can see and revoke each route at any time."
-- **Stores**: the enabled routes and their scopes. Proposed record: `agent.definition`,
-  field `contextRoutes`.
-- **Change later**: `settings.context.routes`.
+## Advanced setup
 
-### 7. First agent: your first agent
+**Advanced setup** in the workspace opens the existing eight steps. `bloom setup` and
+`node bin/bloom.mjs setup` remain available as advanced, deprecated entry points. Existing
+options, including `--answers`, `--template`, and `--status`, keep their behavior.
 
-- **Asks**: start from a template or a blank page, then a name, a character in the person's
-  words, and a job. Templates come from
-  [`templates/agent-setup/`](../../templates/agent-setup/README.md) and are examples, not
-  presets: the autonomy level is left at `chosen-in-setup` and the person fills it in screen 4.
-- **Copy**: "Start from a template or from a blank page. Give it a name, a character in your
-  own words, and the job you want it to take on. Templates are examples; the agent is yours."
-- **Stores**: the agent definition, in the person's user data. Proposed record:
-  `agent.definition`.
-- **Change later**: `settings.agents.identity`.
+| Step | What it covers |
+| --- | --- |
+| 1. Welcome | Begin or keep exploring |
+| 2. Model routes | Choose and order model routes |
+| 3. Workflow style | Choose simple or advanced |
+| 4. Autonomy | Choose one of the five levels, with nothing preselected |
+| 5. Questions | Choose delivery and quiet hours |
+| 6. Context routes | Review and enable individual routes |
+| 7. First agent | Choose a template or start from scratch, then name the agent and give it a job |
+| 8. Review | Review, change, or finish the saved choices |
 
-### 8. Review: what you chose
-
-- **Asks**: finish, or go back and change something. One screen lists every answer with a
-  Change link beside it. Nothing starts until Finish.
-- **Copy**: "One screen with every answer and a Change link beside it. Nothing starts until
-  you press Finish, and each line points at the setting it came from."
-- **Stores**: the completed `setup.answers` record, with the version of the setup script it
-  answered.
-- **Change later**: `settings.setup.summary`.
-
-## The question-card rule
-
-Every question the agent asks the person during work follows one shape:
-
-> **You set this agent to _Work alongside_.**
-> It wants to send the summary to a colleague.
-> [Allow once] [Always allow for this kind of action] [Change the setting]
-
-- The first line quotes the setting that caused the question, in the person's own words, and
-  the word **Change** opens that exact setting (`settings.autonomy.level`, not the top of the
-  settings tree).
-- The question is one action, in plain words, with the target named.
-- "Always allow" writes an override for that action class and shows the new level before it
-  is saved.
-- A question never asks about two things at once, and never bundles a settings change with an
-  approval.
-
-## What is stored, and where
-
-| Record (proposed) | Holds | Owner | Status |
-| --- | --- | --- | --- |
-| `setup.answers` | which screen was answered, when, and the script version | seed | planned |
-| `agent.definition` | id, display name, character, job, workflow style, model routes, context routes, tool grants, memory scope, standing rules, packs | seed | planned |
-| `autonomy.policy` | the level and per-kind overrides, read on every action | seed | planned |
-
-seed's current contracts (`docs/contracts/run-model.md`, `provider.md`, `tool-id.md`,
-`edge-gate.md`) do not define these records yet. Until they do, the shapes here are
-`specified` and the validator in
-[`scripts/lib/agent-setup.mjs`](../../scripts/lib/agent-setup.mjs) is the only check.
-
-## What setup must never do
-
-- Preselect an autonomy level, a workflow style, a model route, or a context route.
-- Store a key, a token, or an endpoint in the agent definition.
-- Turn a context route on because it was on for another agent.
-- Hide a choice behind an "advanced" toggle that the simple style cannot reach.
+The [setup script](../../templates/agent-setup/setup-script.json) drives the advanced path.
+The two copies in Bloom and Vivarium remain byte-identical and the umbrella check enforces
+the match. See [ADR-0006](../adr/0006-chat-first-onboarding.md) for the proposed change to
+first-run order and [ADR-0003](../adr/0003-first-run-setup-and-no-default-autonomy.md) for
+the explicit-choice rule.

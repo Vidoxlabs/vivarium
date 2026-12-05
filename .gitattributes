@@ -1,0 +1,5 @@
+# The pinned-tree checks compare these files byte for byte across checkouts.
+/README.md text eol=lf
+/docs/system-map.md text eol=lf
+/templates/agent-setup/setup-script.json text eol=lf
+/vivarium.json text eol=lf

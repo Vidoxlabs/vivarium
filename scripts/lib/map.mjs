@@ -154,7 +154,7 @@ export function buildStatusBlock(root, manifest) {
 export function buildSystemMapDoc(manifest) {
   const rows = manifest.systems.map(
     (system) =>
-      `| [${system.name}](${system.url}) | ${system.layer} | ${system.role} | [${shortPin(system.commit)}](${system.url}/commit/${system.commit}) | ${system.version} |`
+      `| [${system.name}](../${system.path}) | ${system.layer} | ${system.role} | \`${shortPin(system.commit)}\` | ${system.version} |`
   );
   return [
     '# System map',
@@ -171,6 +171,8 @@ export function buildSystemMapDoc(manifest) {
     MAP_LEGEND,
     '',
     '## Pins',
+    '',
+    'See the [README status table](../README.md#status) for commit details and CI results.',
     '',
     '| System | Layer | Role | Pin | Version |',
     '| --- | --- | --- | --- | --- |',

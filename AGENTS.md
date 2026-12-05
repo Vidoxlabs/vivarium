@@ -1,3 +1,5 @@
+<!-- Managed file. Propose changes by pull request; they are carried into the shared templates. hash: 03cdc8892f6db078 -->
+
 # Vivarium workspace
 
 Vivarium is a public repository. Everything committed here can be read by anyone, so write
@@ -117,7 +119,8 @@ private details.
 - A claim about a system links to that system's README, docs, or code, and carries the
   system's own label when it is not implemented yet: implemented, specified, planned,
   observed.
-- Merging is the owner's decision. Open the pull request, keep it green, and leave it for the
-  merge order recorded in [SETUP.md](SETUP.md).
+- Merging is delegated under the team rules: an agent opens the pull request, keeps it
+  green, waits for every review agent to finish, fixes or answers each finding, and merges
+  it squash-only. [SETUP.md](SETUP.md) records what stays with the owner.
 
-`CLAUDE.md` holds one line pointing here, matching the family.
+`CLAUDE.md` holds one line pointing here, in step with the other system repositories.
