@@ -40,8 +40,8 @@ flowchart BT
     trellis["trellis · probes"]:::outside
     seed["seed · harness floor"]:::floor
 
-    bloom -->|imports drosera 1b49e5f| drosera
-    bloom -->|imports seed cd65202| seed
+    bloom -->|imports drosera aacc589| drosera
+    bloom -->|imports seed 3acc358| seed
     bloom -.->|contracts| seed
     capillary -.->|contracts| seed
     myosotis -.->|contracts| seed
@@ -74,7 +74,7 @@ Solid is an import today, labelled with the pinned short SHA. Dashed is a contra
 | myosotis | [a4def81](https://github.com/Vidoxlabs/myosotis/commit/a4def81241e610c0ac0ec9f3cce09e28e121ffd4) | 1.2.0 | [![myosotis tests](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/myosotis/actions/workflows/ci.yml) |
 | drosera | [aacc589](https://github.com/Vidoxlabs/drosera/commit/aacc589d29b883f652b39edc4b8c09955a0722ba) | 2.4.0 | [![drosera tests](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/drosera/actions/workflows/ci.yml) |
 | aestivation | [de803ba](https://github.com/Vidoxlabs/aestivation/commit/de803badda9e9ea12712c2d8fbcdec2a9ddac1ad) | 0.5.0 | [![aestivation tests](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/aestivation/actions/workflows/ci.yml) |
-| bloom | [26ba597](https://github.com/Vidoxlabs/bloom/commit/26ba597aaa3e0fa2f4069000b87a5b8df7d065ec) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
+| bloom | [baa3f70](https://github.com/Vidoxlabs/bloom/commit/baa3f70f5902618c9e024956165266e06b92b89b) | 0.12.0 | [![bloom tests](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml/badge.svg)](https://github.com/Vidoxlabs/bloom/actions/workflows/check.yml) |
 | trellis | [654bc61](https://github.com/Vidoxlabs/trellis/commit/654bc61b98cfce1107ee2972e6c1ffb50f7e895b) | 0.8.0 | [![trellis tests](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vidoxlabs/trellis/actions/workflows/ci.yml) |
 <!-- vivarium:status:end -->
 

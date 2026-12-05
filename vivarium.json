@@ -104,7 +104,7 @@
       "path": "systems/bloom",
       "url": "https://github.com/Vidoxlabs/bloom",
       "branch": "main",
-      "commit": "26ba597aaa3e0fa2f4069000b87a5b8df7d065ec",
+      "commit": "baa3f70f5902618c9e024956165266e06b92b89b",
       "version": "0.12.0",
       "license": "MIT",
       "layer": "composer",
@@ -119,11 +119,11 @@
       "importsToday": [
         {
           "name": "drosera",
-          "pin": "1b49e5f05f2ddcae69820a606e86ab8aad810df0"
+          "pin": "aacc589d29b883f652b39edc4b8c09955a0722ba"
         },
         {
           "name": "seed",
-          "pin": "cd65202b238c8d1c4c3c26aa360e391c0c979775"
+          "pin": "3acc358b2d98cdb118ab33f8ef4d6f959b8f3661"
         }
       ],
       "agentsFile": "systems/bloom/AGENTS.md"
