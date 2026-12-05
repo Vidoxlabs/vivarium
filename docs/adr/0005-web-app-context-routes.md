@@ -81,4 +81,4 @@ the web app; mobile adds a third enforcement point before the first two agree.
 | Date | Change | By |
 | --- | --- | --- |
 | 2026-11-25 | First written | |
-| 2026-11-28 | Status corrected from Accepted to Proposed on the owner's ruling, quoted above; content unchanged | a maintainer, recording the owner's decision |
+| 2026-11-27 | Status corrected from Accepted to Proposed on the owner's ruling, quoted above; content unchanged | a maintainer, recording the owner's decision |
