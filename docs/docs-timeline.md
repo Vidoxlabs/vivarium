@@ -3,6 +3,14 @@
 Newest first. One entry per slice: what landed, the pull request, and the pins at that time.
 Times are ET.
 
+## 4 December 2026
+
+**ADR-0005 status correction** — PR #15. ADR-0005 (web-app context routes) moves from Accepted
+back to Proposed on the owner's ruling of 27 November 2026, quoted in the record: it was
+labelled Accepted and attributed to the owner without an owner decision on record. The ruling
+corrects the attribution only; it neither accepts nor rejects the record's content, which is
+unchanged. Pins unchanged.
+
 ## 29 November 2026
 
 **Chat-first onboarding specification.** [ADR-0006](adr/0006-chat-first-onboarding.md) and
