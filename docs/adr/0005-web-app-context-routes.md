@@ -1,9 +1,16 @@
 # 0005: Web-app context routes
 
-- **Status**: Accepted
+- **Status**: Proposed (status corrected from Accepted, 27 November 2026)
 - **Date**: 2026-11-25
-- **Decided by**: the owner
+- **Decided by**: not yet decided; the decision is the owner's
 - **Amends**: none
+
+**Status correction.** On 27 November 2026, in chat, the owner wrote: "I approve relabelling
+ADR-0005 as Proposed rather than Accepted. This is a correction of decision attribution. It is
+not rejection or ratification of its substantive web-app context architecture."
+This record was first written as Accepted and attributed to the owner, but no owner decision on
+it was on record. Only its status and attribution change here; the rest of the record is
+unchanged and remains open for the owner's decision.
 
 ## Context
 
@@ -74,3 +81,4 @@ the web app; mobile adds a third enforcement point before the first two agree.
 | Date | Change | By |
 | --- | --- | --- |
 | 2026-11-25 | First written | |
+| 2026-11-27 | Status corrected from Accepted to Proposed on the owner's ruling, quoted above; content unchanged | a maintainer, recording the owner's decision |
